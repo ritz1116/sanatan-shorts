@@ -1,0 +1,45 @@
+# Sanatan Adventures – how a reel is made
+
+Everything a fresh session needs to make and post a reel. Work in a scratch folder outside the repo; only finished files go back into the repo.
+
+## 0. Setup (fresh machine)
+```
+git clone https://github.com/ritz1116/sanatan-shorts && cd sanatan-shorts
+pip install playwright --break-system-packages && python -m playwright install --with-deps chromium
+# ffmpeg and bc must be installed (apt-get install -y ffmpeg bc if missing)
+```
+
+## 1. Pick the reel
+Content calendar Sheet (Claude_Docs tools, container {"kind":"project","id":"fa872414-3e3c-4aa8-86b6-f25337ff3cdd"}, engine "workbook"), tab "Calendar". Take tomorrow's rows whose Posting is "Auto". Title is column E, caption column L, post time column H (07:55 → am, 12:25 → noon, 17:25 → eve), animation style column O. Also read the "Trend ideas" tab for fresher angles.
+
+## 2. Script (25–40 s, about 330–420 Hindi characters)
+- First 2 seconds: a hook (question, surprising fact, "POV:").
+- One clear story or insight. Facts must be right: check dates against Drik Panchang; for scripture name the source (Valmiki Ramayana, Gita chapter.verse). Never quote copyrighted lyrics.
+- End: "सेव करें / शेयर करें / Follow" plus a jaikara.
+
+## 3. Voice: ElevenLabs Viraj
+`creative_generate_speech` with voice_id `bTQ95wUqqzrQbvYGBBR5`, model `eleven_v4`, generations_count 1. Then call `creative_get_flow_run_status` once with the flow_id and session_ids; download `media[0].url` with curl (it gives word timestamps in `media[0].words` — use them to time on-screen text). About 380 credits per 35 s reel; free monthly limit 10,000.
+
+## 4. Scene
+An HTML page in 1080×1920 that defines `window.setT(t)` (draws the frame at time t) and `window.ready`. Fonts: `templates/head.html` (Rozha One, Tiro Devanagari, Mukta, Cinzel; paths relative to a page inside `tools/templates/`). Examples:
+- `templates/kharmas_list_body.html` – illustrated dawn-on-ghats scene with do/don't lists (combine: `cat head.html kharmas_list_body.html > page.html`).
+- `templates/shloka_card.html` – night-to-dawn, mandala, shloka card.
+- `templates/map/map.html` – India map journey with temple icons (`kit.js` has the temple drawing kit).
+EVERY reel must look different from the last few (YouTube refuses to pay for template-looking channels): change palette, setting, layout, motion and illustration each time.
+
+## 5. Film and finish
+```
+python tools/cap.py page.html out stills 2 8 15 25 33      # look at these before the full render
+python tools/cap.py page.html out full 0 18 0 & python tools/cap.py page.html out full 18 DUR 1 & wait
+tools/finish.sh voice.mp3 "tools/music/Bhakti Sandhya - Raag Yaman.m4a" DUR out "Name.mp4" 500 20
+```
+Music: Shiv Dhyan (Shiv), Bhakti Sandhya (general), Himalaya (yatra/mountains), Utsav (festivals).
+Check: open 3–4 frames of the final file; loudness about -14 LUFS.
+
+## 6. Approval and posting
+Nothing posts publicly without the owner's OK.
+- Put the finished video in `staging/YYYY-MM-DD-{am|noon|eve}/video.mp4` with `meta.json` (title, description, ig_caption, video_url, publish "public"), push, set the Sheet Status to "Video ready", and send the video to the owner.
+- When the owner approves (Status "Approved" in the Sheet, or OK in chat), `git mv staging/<slot> queue/<slot>`, change video_url to the queue path, push, set Status "Scheduled".
+- Make scenario 9003726 posts queue/<today>-<slot> at 07:55 / 12:25 / 17:25 IST to YouTube and Instagram. After it posts, remove the queue folder and set Status "Posted".
+
+meta.json video_url format: `https://raw.githubusercontent.com/ritz1116/sanatan-shorts/main/queue/<slot>/video.mp4`

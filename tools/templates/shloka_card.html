@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Rozha;src:url(../fonts/rozha-one-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF;}
+@font-face{font-family:Rozha;src:url(../fonts/rozha-one-latin-400-normal.woff2);}
+@font-face{font-family:Tiro;src:url(../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF;}
+@font-face{font-family:Tiro;src:url(../fonts/tiro-devanagari-hindi-latin-400-normal.woff2);}
+@font-face{font-family:Mukta;font-weight:500;src:url(../fonts/mukta-devanagari-500-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:500;src:url(../fonts/mukta-latin-500-normal.woff2);}
+@font-face{font-family:Mukta;font-weight:700;src:url(../fonts/mukta-devanagari-700-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:700;src:url(../fonts/mukta-latin-700-normal.woff2);}
+@font-face{font-family:Cinzel;font-weight:700;src:url(../fonts/cinzel-latin-700-normal.woff2);}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0}
+svg.l{position:absolute;left:0;top:0}
+.ov{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+.gold{background:linear-gradient(180deg,#FFF6CF 0%,#F8DA7A 40%,#DFA23A 64%,#FFE6A0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h{font-family:Rozha;line-height:1.15;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.b{font-family:Mukta;font-weight:500;color:#F6EBDD;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.sh{font-family:Tiro;line-height:1.35}
+.badge{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:14px 38px;border:2px solid rgba(240,200,110,.75);border-radius:60px;font-family:Mukta;font-weight:700;font-size:40px;color:#FBE3A6;background:rgba(20,12,40,.45);letter-spacing:1px;white-space:nowrap}
+.panel{position:absolute;left:90px;width:900px;border-radius:36px;background:linear-gradient(180deg,rgba(40,22,70,.72),rgba(18,10,38,.78));border:3px solid rgba(232,190,100,.85);box-shadow:0 0 0 10px rgba(232,190,100,.12),0 30px 80px rgba(0,0,0,.5);opacity:0}
+.pt{display:flex;align-items:center;gap:34px;position:absolute;left:110px;width:860px;opacity:0}
+.med{flex:none;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE9A8,#D99A2E 70%,#A8661A);display:flex;align-items:center;justify-content:center;font-family:Rozha;font-size:70px;color:#3a1d08;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ptx{font-family:Mukta;font-weight:700;font-size:62px;color:#FFF3DC;text-align:left;line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.ptx small{display:block;font-weight:500;font-size:40px;color:#F2CF8A}
+</style></head><body>
+<div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<svg class="l" id="mand" width="1080" height="1920"></svg>
+<svg class="l" id="art" width="1080" height="1920"></svg>
+<div class="badge" id="badge">गीता उपदेश &nbsp;·&nbsp; 1/5</div>
+
+<!-- S0 hook -->
+<div class="ov h gold" id="a1" style="top:560px;font-size:118px">पूरी मेहनत की…</div>
+<div class="ov h" id="a2" style="top:740px;font-size:118px;color:#FFF1DC">पर फल नहीं मिला?</div>
+<div class="ov b" id="a3" style="top:930px;font-size:64px">और मन टूट गया…</div>
+
+<!-- S1 -->
+<div class="ov" id="k0" style="top:1150px;font-family:Cinzel;font-weight:700;font-size:44px;letter-spacing:14px;color:#F4D48A">KURUKSHETRA</div>
+<div class="ov h gold" id="k1" style="top:1230px;font-size:104px">श्रीकृष्ण ने</div>
+<div class="ov h" id="k2" style="top:1370px;font-size:92px;color:#FFF1DC">अर्जुन से कहा…</div>
+
+<!-- S2/S3 shloka panel -->
+<div class="panel" id="pan" style="top:520px;height:760px"></div>
+<div class="ov sh gold" id="sl1" style="top:600px;font-size:104px">कर्मण्येवाधिकारस्ते</div>
+<div class="ov sh gold" id="sl2" style="top:750px;font-size:104px">मा फलेषु कदाचन ।</div>
+<div class="ov sh" id="sl3" style="top:930px;font-size:56px;color:rgba(246,226,190,.72)">मा कर्मफलहेतुर्भूर्मा<br>ते सङ्गोऽस्त्वकर्मणि ॥</div>
+<div class="ov b" id="sl4" style="top:1150px;font-size:42px;color:#F2CF8A;letter-spacing:2px">— श्रीमद्भगवद्गीता 2.47 —</div>
+
+<div class="ov b" id="m0" style="top:1330px;font-size:52px;color:#F2CF8A">अर्थात</div>
+<div class="ov h" id="m1" style="top:1410px;font-size:88px;color:#FFF1DC">तुम्हारा अधिकार</div>
+<div class="ov h gold" id="m2" style="top:1525px;font-size:100px">सिर्फ़ कर्म पर है</div>
+<div class="ov b" id="m3" style="top:1665px;font-size:60px">फल पर कभी नहीं</div>
+
+<!-- S4 points -->
+<div class="ov h gold" id="p0" style="top:470px;font-size:96px">इसका मतलब?</div>
+<div class="pt" id="p1" style="top:720px"><div class="med">१</div><div class="ptx">सपने छोड़ना नहीं<small>लक्ष्य रखो, बड़ा रखो</small></div></div>
+<div class="pt" id="p2" style="top:950px"><div class="med">२</div><div class="ptx">पूरा मन कर्म में<small>आज का काम, पूरी श्रद्धा से</small></div></div>
+<div class="pt" id="p3" style="top:1180px"><div class="med">३</div><div class="ptx">फल भगवान पर<small>चिंता छोड़ो, भरोसा रखो</small></div></div>
+
+<!-- S5 -->
+<div class="ov b" id="q1" style="top:560px;font-size:64px">ध्यान फल से हटा…</div>
+<div class="ov h gold" id="q2" style="top:660px;font-size:120px">कर्म पर आया</div>
+<div class="ov h" id="q3" style="top:860px;font-size:96px;color:#FFF1DC">डर गया</div>
+<div class="ov h gold" id="q4" style="top:985px;font-size:96px">काम निखरा</div>
+
+<!-- S6 end -->
+<div class="ov b" id="e0" style="top:520px;font-size:50px;color:#F2CF8A;letter-spacing:2px">कल · सबक 2/5</div>
+<div class="ov h gold" id="e1" style="top:600px;font-size:120px">मन को<br>कैसे जीतें?</div>
+<div class="ov h" id="e2" style="top:1010px;font-size:104px;color:#FFF1DC">जय श्री कृष्ण</div>
+<div class="ov b" id="e3" style="top:1580px;font-size:46px"><span style="padding:16px 40px;border-radius:50px;background:rgba(230,160,50,.9);color:#2a1406;font-weight:700">Follow · Sanatan Adventures</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>1-Math.pow(1-cl(x),3);
+// envelope: fade in at a (d), out at b (d)
+const env=(t,a,b,d=.45)=>Math.min(eo((t-a)/d),1-ease((t-b+d)/d));
+function show(id,t,a,b,dy=40,d=.5){const e=$(id),v=env(t,a,b,d);e.style.opacity=v;e.style.transform=`translateY(${(1-eo((t-a)/d))*dy}px) scale(${0.97+0.03*eo((t-a)/d)})`}
+// ---------- background ----------
+const cv=$('bg'),g=cv.getContext('2d');
+const lerp=(a,b,k)=>a+(b-a)*k;
+const mix=(c1,c2,k)=>`rgb(${c1.map((v,i)=>Math.round(lerp(v,c2[i],k))).join(',')})`;
+const NIGHT=[[8,10,34],[26,18,66],[58,28,78]];
+const DAWN=[[40,24,80],[176,74,70],[246,170,80]];
+const P=[...Array(70)].map((_,i)=>({x:(i*397)%1080,y:(i*733)%1920,s:2+(i*7)%5,sp:18+(i*13)%30,ph:i*1.7}));
+function drawBG(t){
+  const k=ease((t-32.5)/6)*(1-ease((t-41)/2.5)*0.55);
+  const gr=g.createLinearGradient(0,0,0,1920);
+  gr.addColorStop(0,mix(NIGHT[0],DAWN[0],k));gr.addColorStop(.55,mix(NIGHT[1],DAWN[1],k));gr.addColorStop(1,mix(NIGHT[2],DAWN[2],k));
+  g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+  // warm glow
+  const gl=g.createRadialGradient(540,1250,20,540,1250,900);
+  gl.addColorStop(0,`rgba(255,190,100,${.22+.35*k})`);gl.addColorStop(1,'rgba(255,190,100,0)');
+  g.fillStyle=gl;g.fillRect(0,0,1080,1920);
+  // sun
+  if(k>0){const sy=1900-560*k;const sg=g.createRadialGradient(540,sy,0,540,sy,330);
+    sg.addColorStop(0,`rgba(255,240,200,${k})`);sg.addColorStop(.35,`rgba(255,200,110,${.8*k})`);sg.addColorStop(1,'rgba(255,160,60,0)');
+    g.fillStyle=sg;g.fillRect(0,0,1080,1920);}
+  for(const p of P){const y=(p.y-t*p.sp+1920*5)%1920,x=p.x+Math.sin(t*.6+p.ph)*22,a=.25+.35*Math.sin(t*1.3+p.ph)**2;
+    g.fillStyle=`rgba(255,215,140,${a})`;g.beginPath();g.arc(x,y,p.s,0,7);g.fill();}
+  // vignette
+  const vg=g.createRadialGradient(540,960,500,540,960,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');
+  g.fillStyle=vg;g.fillRect(0,0,1080,1920);
+}
+// ---------- mandala ----------
+(function(){let s='<defs><radialGradient id="mg"><stop offset="0" stop-color="#FFE39A"/><stop offset="1" stop-color="#C98A2B"/></radialGradient></defs><g id="mg0" transform="translate(540,930)" fill="none" stroke="url(#mg)">';
+ const ring=(r,n,pl,w)=>{for(let i=0;i<n;i++){const a=i*360/n;s+=`<path transform="rotate(${a})" d="M0,${-r} C${pl*.5},${-r-pl*.6} ${pl*.2},${-r-pl} 0,${-r-pl*1.25} C${-pl*.2},${-r-pl} ${-pl*.5},${-r-pl*.6} 0,${-r}Z" stroke-width="${w}"/>`}};
+ [60,130,215,300,390].forEach((r,i)=>s+=`<circle r="${r}" stroke-width="${i%2?2:3.5}"/>`);
+ ring(60,12,60,3);ring(140,24,70,2.5);ring(225,36,70,2);ring(310,48,75,2);ring(400,60,60,1.6);
+ for(let i=0;i<72;i++)s+=`<circle transform="rotate(${i*5})" cx="0" cy="-470" r="5" fill="#E8B456" stroke="none"/>`;
+ $('mand').innerHTML=s+'</g>';})();
+// ---------- art ----------
+function feather(){return `<g id="fea"><path d="M0,0 C30,-200 40,-430 10,-620" stroke="#8fa86a" stroke-width="6" fill="none"/>
+${[...Array(36)].map((_,i)=>{const y=-40-i*15,w=60+Math.sin(i/36*3.14)*90;return `<path d="M${6+i*.2},${y} q${w*.6},-20 ${w},-${40+i*.4}" stroke="rgba(120,170,90,.55)" stroke-width="2.4" fill="none"/><path d="M${4},${y} q${-w*.6},-20 ${-w},-${40+i*.4}" stroke="rgba(120,170,90,.55)" stroke-width="2.4" fill="none"/>`}).join('')}
+<ellipse cx="10" cy="-560" rx="120" ry="150" fill="#2e7d4f" opacity=".9"/><ellipse cx="10" cy="-552" rx="92" ry="112" fill="#d9b44a"/><ellipse cx="10" cy="-546" rx="72" ry="86" fill="#1aa59a"/><ellipse cx="10" cy="-538" rx="48" ry="58" fill="#1d3f8f"/><ellipse cx="12" cy="-532" rx="22" ry="28" fill="#0b1640"/></g>`}
+function diya(){return `<g id="diya" transform="translate(540,1460)">
+<ellipse cx="0" cy="70" rx="210" ry="26" fill="rgba(0,0,0,.35)"/>
+<path d="M-200,0 C-170,80 170,80 200,0 C140,-20 -140,-20 -200,0Z" fill="#b8642a"/><path d="M-200,0 C-140,22 140,22 200,0" stroke="#f2b25a" stroke-width="6" fill="none"/>
+<path d="M190,0 Q240,-14 262,-40 Q220,-30 180,-12Z" fill="#9b4f20"/>
+<g id="flame"><defs><radialGradient id="fh"><stop offset="0" stop-color="rgba(255,200,100,.45)"/><stop offset="1" stop-color="rgba(255,200,100,0)"/></radialGradient></defs><ellipse cx="248" cy="-95" rx="110" ry="130" fill="url(#fh)"/><path d="M248,-150 C272,-110 270,-70 248,-50 C226,-70 224,-110 248,-150Z" fill="#ffd36b"/><path d="M248,-118 C260,-96 258,-74 248,-62 C238,-74 236,-96 248,-118Z" fill="#fff6d8"/></g></g>`}
+function wheel(){let s=`<g id="whl" transform="translate(540,880)"><circle r="300" fill="none" stroke="#e7b75a" stroke-width="26"/><circle r="262" fill="none" stroke="#a5692a" stroke-width="8"/><circle r="70" fill="#e7b75a"/><circle r="30" fill="#7a4518"/>`;
+ for(let i=0;i<16;i++)s+=`<rect transform="rotate(${i*22.5})" x="-9" y="-262" width="18" height="192" fill="#d9a34a"/>`;
+ for(let i=0;i<32;i++)s+=`<circle transform="rotate(${i*11.25})" cx="0" cy="-300" r="9" fill="#fff0c0"/>`;
+ return s+`</g><g id="flag" transform="translate(540,880)"><rect x="-6" y="-540" width="12" height="250" fill="#caa060"/><path id="flp" d="M6,-620 L200,-580 L6,-530Z" fill="#ff8a1f"/></g>`}
+$('art').innerHTML=`<g id="feaW" transform="translate(940,760) rotate(28)">${feather()}</g>`+diya()+wheel();
+// ---------- timeline ----------
+window.setT=function(t){
+  drawBG(t);
+  const D=48.5;
+  // mandala
+  const mo=env(t,0,D,1)*(t<13.3?0.16:t<24?0.28:0.18);
+  $('mand').style.opacity=mo;$('mg0').setAttribute('transform',`translate(540,${t<18.5?930:lerp(930,800,ease((t-18.5)/.8))}) rotate(${t*6}) scale(${1+0.04*Math.sin(t*.8)})`);
+  // feather sway visible except S1/S2 heavy
+  $('feaW').setAttribute('transform',`translate(${80},${720+Math.sin(t*.9)*10}) rotate(${14+Math.sin(t*.7)*4}) scale(.8)`);
+  $('feaW').style.opacity=env(t,0.2,D,0.8)*(t>13.3&&t<24?0.35:0.9);
+  $('badge').style.opacity=env(t,0.3,41.2,.5);
+  // S0
+  const dv=env(t,0.2,8.4,.6);$('diya').style.opacity=dv;
+  $('flame').setAttribute('transform',`translate(248,-50) scale(${1+0.03*Math.sin(t*9)},${1+0.08*Math.sin(t*11)+0.05*Math.sin(t*17)}) translate(-248,50)`);
+  show('a1',t,0.7,8.3);show('a2',t,3.9,8.3);show('a3',t,6.3,8.3,30);
+  // S1
+  const wv=env(t,8.3,13.4,.7);$('whl').style.opacity=wv;$('flag').style.opacity=wv;
+  $('whl').setAttribute('transform',`translate(540,${800+(1-eo((t-8.3)/1))*160}) rotate(${t*14})`);
+  $('flag').setAttribute('transform',`translate(540,${800+(1-eo((t-8.3)/1))*160})`);
+  $('flp').setAttribute('d',`M6,-540 Q${100},${-532+Math.sin(t*5)*14} ${200},-500 Q100,${-468+Math.sin(t*5+1)*14} 6,-450Z`);
+  show('k0',t,8.5,13.3,20);show('k1',t,8.8,13.3);show('k2',t,9.9,13.3);
+  // S2 shloka + S3 meaning (panel stays till 24)
+  const pv=env(t,13.3,24.0,.6);$('pan').style.opacity=pv;
+  const up=ease((t-18.5)/.8); // panel moves up & shrinks in S3
+  const sc=1-0.22*up, ty=-150*up;
+  $('pan').style.transform=`translateY(${ty}px) scale(${sc})`;
+  ['sl1','sl2','sl3','sl4'].forEach((id,i)=>{const st=[13.6,15.9,17.4,17.9][i];const e=$(id);const v=env(t,st,24.0,.6);e.style.opacity=v*(id==='sl3'&&t>18.5?1-0.5*up:1);
+    const y0=parseFloat(e.style.top);const cy=900;const ny=cy+(y0-cy)*sc-cy+cy+ty;e.style.transform=`translateY(${(ny-y0)+(1-eo((t-st)/.6))*30}px) scale(${sc})`;
+    e.style.textShadow=id.startsWith('sl1')||id==='sl2'?'':'';});
+  // glow pulse on spoken words
+  const gp=(t>13.6&&t<17.8)?0.6+0.4*Math.sin(t*3):0.3;$('sl1').style.filter=$('sl2').style.filter=`drop-shadow(0 0 ${18*gp}px rgba(255,200,90,.7))`;
+  show('m0',t,18.8,24,20);show('m1',t,19.3,24);show('m2',t,20.6,24);show('m3',t,22.0,24,30);
+  // S4
+  show('p0',t,24.1,33,30);
+  [['p1',24.6],['p2',27.7],['p3',30.0]].forEach(([id,a])=>{const e=$(id),v=env(t,a,33,.5);e.style.opacity=v;e.style.transform=`translateX(${(1-eo((t-a)/.6))*-120}px)`});
+  // S5
+  show('q1',t,33.4,41.2,30);show('q2',t,35.0,41.2);show('q3',t,37.6,41.2);show('q4',t,39.0,41.2);
+  // S6
+  show('e0',t,41.5,D+1,20);show('e1',t,41.9,D+1);show('e2',t,44.6,D+1);show('e3',t,45.6,D+1,30);
+  // final fade
+  $('stage').style.filter=`brightness(${1-ease((t-47.7)/.8)})`;
+};
+window.ready=document.fonts.ready.then(()=>{setT(0);return true});
+</script></body></html>

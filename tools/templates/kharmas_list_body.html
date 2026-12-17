@@ -1,0 +1,104 @@
+<body>
+<style>
+.row{position:absolute;left:150px;width:800px;display:flex;align-items:center;gap:36px;opacity:0}
+.ic{flex:none;font-family:Mukta;font-weight:700;font-size:62px;color:#fff;width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.no{background:radial-gradient(circle at 40% 35%,#ff8a7a,#c23a2b)}
+.yes{background:radial-gradient(circle at 40% 35%,#9ff0b0,#2f9a55)}
+.rt{font-family:Mukta;font-weight:700;font-size:70px;color:#FFF3DC;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+</style>
+<div id="stage">
+<canvas id="bg" width="1080" height="1920"></canvas>
+<svg class="l" id="art" width="1080" height="1920"></svg>
+<div class="badge" id="badge">16 दिसंबर &nbsp;→&nbsp; मकर संक्रांति</div>
+<div class="ov h gold" id="t1" style="top:520px;font-size:170px">खरमास</div>
+<div class="ov h" id="t2" style="top:720px;font-size:110px;color:#FFF1DC">शुरू हो चुका है!</div>
+<div class="ov b" id="t3" style="top:880px;font-size:56px">एक महीना · कुछ नियम</div>
+
+<div class="ov h gold" id="u1" style="top:380px;font-size:100px">सूर्य देव धनु राशि में</div>
+<div class="ov b" id="u2" style="top:1400px;font-size:64px">तेज कम माना जाता है</div>
+
+<div class="ov h" id="n0" style="top:380px;font-size:96px;color:#FFB4A6">इस महीने न करें</div>
+<div class="row" id="n1" style="top:600px"><div class="ic no">X</div><div class="rt">शादी</div></div>
+<div class="row" id="n2" style="top:760px"><div class="ic no">X</div><div class="rt">गृह प्रवेश</div></div>
+<div class="row" id="n3" style="top:920px"><div class="ic no">X</div><div class="rt">मुंडन</div></div>
+<div class="row" id="n4" style="top:1080px"><div class="ic no">X</div><div class="rt">नए काम की शुरुआत</div></div>
+
+<div class="ov h gold" id="y0" style="top:380px;font-size:100px">पुण्य का महीना</div>
+<div class="row" id="y1" style="top:600px"><div class="ic yes">✓</div><div class="rt">सूर्य को अर्घ्य</div></div>
+<div class="row" id="y2" style="top:760px"><div class="ic yes">✓</div><div class="rt">दान</div></div>
+<div class="row" id="y3" style="top:920px"><div class="ic yes">✓</div><div class="rt">विष्णु नाम जप</div></div>
+
+<div class="ov h gold" id="e1" style="top:520px;font-size:120px">सेव करें 🙏</div>
+<div class="ov b" id="e2" style="top:700px;font-size:60px">और अपनों को भेजें</div>
+<div class="ov h" id="e3" style="top:860px;font-size:110px;color:#FFF1DC">जय सूर्य देव</div>
+<div class="ov b" id="e4" style="top:1640px;font-size:46px"><span style="padding:16px 40px;border-radius:50px;background:rgba(230,160,50,.92);color:#2a1406;font-weight:700">Follow · Sanatan Adventures</span></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>1-Math.pow(1-cl(x),3);
+const env=(t,a,b,d=.4)=>Math.min(eo((t-a)/d),1-ease((t-b+d)/d));
+const lerp=(a,b,k)=>a+(b-a)*k;
+function show(id,t,a,b,dy=40,d=.45){const e=$(id),v=env(t,a,b,d);e.style.opacity=v;e.style.transform=`translateY(${(1-eo((t-a)/d))*dy}px)`}
+function slide(id,t,a,b){const e=$(id),v=env(t,a,b,.35);e.style.opacity=v;e.style.transform=`translateX(${(1-eo((t-a)/.4))*-140}px) scale(${1+0.12*Math.max(0,1-(t-a)/.3)*(t>a?1:0)})`}
+const O=0.5, D=35.6;
+const cv=$('bg'),g=cv.getContext('2d');
+const P=[...Array(50)].map((_,i)=>({x:(i*397)%1080,y:(i*733)%1150,s:1.5+(i*7)%4,ph:i*1.7}));
+// winter dawn: dim sun mid video, warm at end
+function drawBG(t){
+  const dim=ease((t-5.4)/1.5)*(1-ease((t-19)/2)); // sun dims in S2-S3
+  const warm=ease((t-19.5)/2);
+  const top=[lerp(30,60,warm),lerp(22,40,warm),lerp(60,90,warm)];
+  const mid=[lerp(120,200,warm)-50*dim,lerp(70,110,warm)-30*dim,lerp(90,80,warm)];
+  const hor=[lerp(235,255,warm)-70*dim,lerp(150,185,warm)-60*dim,lerp(100,90,warm)-20*dim];
+  const gr=g.createLinearGradient(0,0,0,1300);
+  gr.addColorStop(0,`rgb(${top.map(Math.round)})`);gr.addColorStop(.6,`rgb(${mid.map(Math.round)})`);gr.addColorStop(1,`rgb(${hor.map(Math.round)})`);
+  g.fillStyle=gr;g.fillRect(0,0,1080,1300);
+  // sun
+  const sy=1230-lerp(170,260,warm)+(t<5.4?0:0), sx=540, R=lerp(150,140,dim);
+  const sa=1-0.45*dim;
+  const gl=g.createRadialGradient(sx,sy,R*.6,sx,sy,R*4);gl.addColorStop(0,`rgba(255,200,120,${.55*sa})`);gl.addColorStop(1,'rgba(255,170,90,0)');
+  g.fillStyle=gl;g.fillRect(0,0,1080,1300);
+  g.save();g.translate(sx,sy);g.rotate(t*.08);g.fillStyle=`rgba(255,210,130,${.35*sa})`;
+  for(let i=0;i<24;i++){g.rotate(Math.PI/12);g.beginPath();g.moveTo(-14,-R-14);g.lineTo(0,-R-70-12*Math.sin(t*2+i));g.lineTo(14,-R-14);g.fill();}
+  g.restore();
+  const sg=g.createRadialGradient(sx-30,sy-30,10,sx,sy,R);sg.addColorStop(0,`rgba(255,246,210,${sa})`);sg.addColorStop(1,`rgba(255,${Math.round(170-40*dim)},${Math.round(70-20*dim)},${sa})`);
+  g.fillStyle=sg;g.beginPath();g.arc(sx,sy,R,0,7);g.fill();
+  // haze / fog in dim
+  g.fillStyle=`rgba(200,200,220,${.18*dim})`;g.fillRect(0,0,1080,1300);
+  // far hills + ghats
+  g.fillStyle='rgba(40,22,48,.85)';g.beginPath();g.moveTo(0,1230);
+  for(let x=0;x<=1080;x+=40)g.lineTo(x,1170+30*Math.sin(x/130)+18*Math.sin(x/53));g.lineTo(1080,1300);g.lineTo(0,1300);g.fill();
+  // temples on left bank
+  g.fillStyle='#2a1530';
+  [[90,1120,60],[190,1095,80],[300,1140,50]].forEach(([x,y,w])=>{g.beginPath();g.moveTo(x-w/2,1240);g.lineTo(x-w/2,y+w*.5);g.quadraticCurveTo(x-w*.3,y,x,y-w*.9);g.quadraticCurveTo(x+w*.3,y,x+w/2,y+w*.5);g.lineTo(x+w/2,1240);g.fill();g.fillRect(x-2,y-w*.9-40,4,40);g.fillStyle='#ff8a1f';g.beginPath();g.moveTo(x+2,y-w*.9-40);g.lineTo(x+34,y-w*.9-30);g.lineTo(x+2,y-w*.9-20);g.fill();g.fillStyle='#2a1530';});
+  // river
+  const rg=g.createLinearGradient(0,1240,0,1920);rg.addColorStop(0,`rgb(${hor.map(v=>Math.round(v*.7))})`);rg.addColorStop(1,'rgb(14,10,30)');
+  g.fillStyle=rg;g.fillRect(0,1240,1080,680);
+  for(let i=0;i<26;i++){const y=1260+i*i*1.0+i*8,w=lerp(90,420,i/26)*(0.6+0.4*Math.sin(t*1.5+i));g.fillStyle=`rgba(255,215,150,${(.5-i/60)*sa})`;g.fillRect(sx-w/2+Math.sin(t+i)*14,y,w,3+i*.15);}
+  for(const p of P){const y=(p.y+t*14)%1150,x=p.x+Math.sin(t*.5+p.ph)*20;g.fillStyle=`rgba(255,255,255,${.25+.2*Math.sin(t+p.ph)})`;g.beginPath();g.arc(x,y,p.s,0,7);g.fill();}
+  const vg=g.createRadialGradient(540,900,500,540,960,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=vg;g.fillRect(0,0,1080,1920);
+  // dark plate behind lists for readability
+  const pl=Math.max(env(t,11.6,28.9,.5),0);if(pl>0){g.fillStyle=`rgba(15,8,30,${.55*pl})`;g.beginPath();g.roundRect(90,330,900,920,40);g.fill();}
+}
+// art: dhanu (bow) symbol + arghya devotee
+$('art').innerHTML=`<g id="bow" transform="translate(540,880)"><path d="M-170,-210 Q60,0 -170,210" fill="none" stroke="#F4D48A" stroke-width="16" stroke-linecap="round"/><line x1="-170" y1="-210" x2="-170" y2="210" stroke="#FFF1DC" stroke-width="5"/><line x1="-200" y1="0" x2="190" y2="0" stroke="#F4D48A" stroke-width="10"/><path d="M190,0 l-46,-24 l0,48z" fill="#F4D48A"/><path d="M-200,0 l-30,-20 m30,20 l-30,20" stroke="#F4D48A" stroke-width="8" fill="none"/></g>
+<g id="dev" transform="translate(780,1520) scale(1.35)" fill="#120a1c"><ellipse cx="0" cy="210" rx="140" ry="22" fill="rgba(255,215,150,.25)"/><path d="M-60,210 L-48,40 Q-40,-30 0,-40 Q40,-30 48,40 L60,210Z"/><circle cx="0" cy="-80" r="40"/><path d="M-6,-120 q6,-26 12,0" /><path id="arm" d="M-30,-20 Q-70,-120 -40,-190 L-20,-185 Q-40,-120 -5,-30Z"/><path d="M30,-20 Q70,-120 40,-190 L20,-185 Q40,-120 5,-30Z"/><path d="M-50,-200 h100 q-8,40 -50,40 q-42,0 -50,-40z" fill="#b8742a"/><path id="water" d="" fill="none" stroke="rgba(190,230,255,.85)" stroke-width="10" stroke-linecap="round"/></g>`;
+window.setT=function(t){
+  drawBG(t);
+  $('badge').style.opacity=env(t,.3,11.2,.5);
+  show('t1',t,.3,5.5,60);show('t2',t,.9,5.5);show('t3',t,2.6,5.5,30);
+  const bv=env(t,5.6,11.3,.6);$('bow').style.opacity=bv;$('bow').setAttribute('transform',`translate(540,${860+(1-eo((t-5.6)/.8))*80}) scale(${.9+.1*eo((t-5.6)/.8)})`);
+  show('u1',t,5.8,11.3);show('u2',t,8.9+O,11.3,30);
+  show('n0',t,11.5,19.3,30);
+  [['n1',13.36],['n2',14.16],['n3',15.28],['n4',16.4]].forEach(([id,a])=>slide(id,t,a+O-0.15,19.3));
+  show('y0',t,19.0+O,28.6,30);
+  [['y1',22.72],['y2',24.64],['y3',25.76]].forEach(([id,a])=>slide(id,t,a+O-0.15,28.6));
+  const dv=env(t,19.4,28.8,.6);$('dev').style.opacity=dv;
+  const wf=cl((t-22.6-O)/0.6);$('water').setAttribute('d',wf>0?`M0,-200 Q10,${-200+180*wf} ${-20+Math.sin(t*6)*6},${-200+400*wf}`:'');
+  show('e1',t,28.6,D+1);show('e2',t,29.4,D+1,30);show('e3',t,32.0+O-0.2,D+1);show('e4',t,32.8,D+1,30);
+  $('stage').style.filter=`brightness(${1-ease((t-D+0.7)/.7)})`;
+};
+window.ready=document.fonts.ready.then(()=>{setT(0);return true});
+</script></body></html>
