@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Rozha;src:url(../../fonts/rozha-one-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF;}
+@font-face{font-family:Rozha;src:url(../../fonts/rozha-one-latin-400-normal.woff2);}
+@font-face{font-family:Tiro;src:url(../../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:500;src:url(../../fonts/mukta-devanagari-500-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:500;src:url(../../fonts/mukta-latin-500-normal.woff2);}
+@font-face{font-family:Mukta;font-weight:700;src:url(../../fonts/mukta-devanagari-700-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:700;src:url(../../fonts/mukta-latin-700-normal.woff2);}
+@font-face{font-family:Cinzel;font-weight:700;src:url(../../fonts/cinzel-latin-700-normal.woff2);}
+html,body{margin:0;padding:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A1230}
+svg{position:absolute;left:0;top:0}
+.tx{position:absolute;left:60px;width:960px;text-align:center;opacity:0;will-change:opacity,transform}
+.big{font-family:Rozha;font-size:112px;line-height:1.12;color:#F4F8FF;text-shadow:0 6px 24px rgba(0,8,30,.8),0 0 2px rgba(0,0,0,.6)}
+.ice{color:#F3F9FF;text-shadow:0 4px 0 #1B3770,0 8px 26px rgba(0,8,30,.95)}
+.saf{color:#FFB547;text-shadow:0 4px 0 #6A2A05,0 8px 26px rgba(20,4,0,.9)}
+.sm{font-family:Mukta;font-weight:700;font-size:50px;color:#EAF4FF;text-shadow:0 3px 14px rgba(0,8,30,.9)}
+.pill{display:inline-block;padding:12px 34px;border-radius:50px;background:rgba(8,20,56,.72);border:2px solid rgba(160,205,255,.6);font-family:Mukta;font-weight:700;font-size:42px;color:#DDEEFF;letter-spacing:1px}
+.pill.o{border-color:rgba(255,170,80,.85);color:#FFE2B8;background:rgba(60,20,8,.7)}
+</style></head>
+<body><div id="stage">
+<svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="tA1" class="tx" style="top:250px"><div class="pill">POV</div><div class="big ice" style="margin-top:22px">सर्दियों में केदारनाथ<br>के कपाट बंद हैं…</div></div>
+<div id="tA2" class="tx" style="top:300px"><div class="big saf" style="font-size:132px">तो बाबा केदार<br>कहाँ हैं?</div></div>
+<div id="tB1" class="tx" style="top:200px"><div class="pill o">शीतकालीन गद्दी</div><div class="big ice" style="margin-top:20px;font-size:104px">ऊखीमठ का<br>ओंकारेश्वर मंदिर</div></div>
+<div id="tB2" class="tx" style="top:1710px"><div class="sm">सर्दियों भर बाबा की पूजा यहीं होती है</div></div>
+<div id="tC1" class="tx" style="top:230px"><div class="sm" style="font-size:54px">केदारनाथ का शिवलिंग</div><div class="big saf" style="margin-top:6px">बैल की पीठ<br>जैसा क्यों?</div></div>
+<div id="tD1" class="tx" style="top:230px"><div class="pill">मान्यता है</div><div class="big ice" style="margin-top:18px;font-size:96px">महाभारत के बाद…</div></div>
+<div id="tD2" class="tx" style="top:230px"><div class="big ice" style="font-size:96px">पांडवों से छिपकर<br>महादेव बने बैल</div></div>
+<div id="tD3" class="tx" style="top:250px"><div class="big saf" style="font-size:120px">भीम ने पकड़ा!</div></div>
+<div id="tD4" class="tx" style="top:230px"><div class="big ice" style="font-size:100px">बैल धरती में<br>समा गया</div></div>
+<div id="tE1" class="tx" style="top:330px"><div class="big ice" style="font-size:92px">पीठ यहीं रह गई…<br><span class="saf">बाकी अंग 4 जगह</span></div></div>
+<div id="tE2" class="tx" style="top:300px"><div class="big saf" style="font-size:150px">पंच केदार</div></div>
+<div id="tF1" class="tx" style="top:400px"><div class="pill">१२ ज्योतिर्लिंग यात्रा</div><div class="big ice" style="margin-top:26px;font-size:96px">पहला पड़ाव<br>केदारनाथ</div></div>
+<div id="tF2" class="tx" style="top:930px"><div class="sm" style="font-size:60px">अगला पड़ाव</div><div class="big saf" style="font-size:150px">काशी →</div></div>
+<div id="tF3" class="tx" style="top:1330px"><div class="big ice" style="font-size:118px">हर हर महादेव</div><div class="sm" style="margin-top:26px;font-size:44px">Follow · @sanatanadventures</div></div>
+</div>
+<script src="../map/kit.js"></script>
+<script>
+NOENV=true;
+const W=1080,H=1920;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=p=>{p=cl(p);return p*p*(3-2*p)};
+const win=(t,a,b,f=.35)=>cl(Math.min((t-a)/f,(b-t)/f));
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const V=0.5; // voice delay
+// ---------- shared defs ----------
+defs+=`<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060B24"/><stop offset=".45" stop-color="#14265A"/><stop offset=".8" stop-color="#2E4F8E"/><stop offset="1" stop-color="#6F8FC4"/></linearGradient>
+<linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0F3A"/><stop offset=".5" stop-color="#4B2A6E"/><stop offset=".82" stop-color="#C2567A"/><stop offset="1" stop-color="#F7A35C"/></linearGradient>
+<linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F9FF"/><stop offset="1" stop-color="#B9CDEB"/></linearGradient>
+<linearGradient id="mapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1D49"/><stop offset="1" stop-color="#162B63"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFD58A" stop-opacity=".95"/><stop offset=".4" stop-color="#FF9A3C" stop-opacity=".45"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowB"><stop offset="0" stop-color="#E8F4FF" stop-opacity=".9"/><stop offset=".45" stop-color="#8EC5FF" stop-opacity=".35"/><stop offset="1" stop-color="#8EC5FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C978F"/><stop offset=".5" stop-color="#6E6A64"/><stop offset="1" stop-color="#3F3C38"/></linearGradient>
+<clipPath id="earthClip"><rect x="0" y="0" width="1080" height="1500"/></clipPath>`;
+// ---------- scene A: snowy temple at night ----------
+let stars='';for(let i=0;i<140;i++)stars+=`<circle class="st" cx="${(rnd(i)*1080).toFixed(0)}" cy="${(rnd(i+500)*900).toFixed(0)}" r="${(0.8+rnd(i+900)*2.2).toFixed(1)}" fill="#fff"/>`;
+const peaks=(base,pts,col,snow)=>{let d=`M0 ${base} `+pts.map(p=>`L${p[0]} ${p[1]}`).join(' ')+` L1080 ${base}Z`;let s=`<path d="${d}" fill="${col}"/>`;if(snow)pts.forEach((p,i)=>{if(i>0&&i<pts.length-1&&p[1]<pts[i-1][1]&&p[1]<pts[i+1][1]){const a=pts[i-1],b=pts[i+1];const f=.28;s+=`<path d="M${p[0]} ${p[1]} L${p[0]+(b[0]-p[0])*f} ${p[1]+(b[1]-p[1])*f} L${p[0]+(b[0]-p[0])*f*.5} ${p[1]+(b[1]-p[1])*f*.7} L${p[0]} ${p[1]+(b[1]-p[1])*f*.9} L${p[0]+(a[0]-p[0])*f*.6} ${p[1]+(a[1]-p[1])*f*.8} L${p[0]+(a[0]-p[0])*f} ${p[1]+(a[1]-p[1])*f}Z" fill="url(#snowG)"/>`}});return s};
+let temple=T[4]();
+// snow caps on shikhara courses and roof, closed doors with lock
+let caps='';{let y=-330;for(let k=0;k<9;k++){const w0=300-k*24;if(k%3==2)caps+=`<path d="M${-w0/2+12} ${y-44} Q0 ${y-52} ${w0/2-12} ${y-44} L${w0/2-18} ${y-40} Q0 ${y-46} ${-w0/2+18} ${y-40}Z" fill="#E8F0FF" opacity=".85"/>`;y-=44}}
+for(let k=0;k<4;k++){const w0=500-k*110,yy=-330-k*40;caps+=`<path d="M${-w0/2+40} ${yy-40} L${w0/2-40} ${yy-40} L${w0/2-30} ${yy-30} Q0 ${yy-22} ${-w0/2+30} ${yy-30}Z" fill="#F2F7FF"/>`}
+caps+=`<path d="M-80 -60 L-80 -230 Q0 -290 80 -230 L80 -60Z" fill="#5A3A22" stroke="#2a160c" stroke-width="3"/><line x1="0" y1="-274" x2="0" y2="-60" stroke="#2a160c" stroke-width="4"/>`;
+for(let k=0;k<5;k++)caps+=`<line x1="-74" y1="${-90-k*32}" x2="74" y2="${-90-k*32}" stroke="#3a2414" stroke-width="2" opacity=".7"/>`;
+caps+=`<rect x="-16" y="-170" width="32" height="34" rx="5" fill="#E2B04A" stroke="#6b4a12" stroke-width="3"/><path d="M-10 -170 v-12 a10 10 0 0 1 20 0 v12" fill="none" stroke="#C9C9C9" stroke-width="5"/>`;
+caps+=`<path d="M-420 0 Q-200 -26 0 -12 Q240 -30 420 0 L420 30 L-420 30Z" fill="#EEF4FF"/>`;
+const sceneA=`<g id="A"><rect width="1080" height="1920" fill="url(#sky)"/><g id="stars">${stars}</g>
+<circle cx="820" cy="300" r="62" fill="#F3F6FF"/><circle cx="845" cy="288" r="58" fill="#14265A" opacity=".0"/><circle cx="820" cy="300" r="170" fill="url(#glowB)" opacity=".6"/>
+<g id="Amtn">${peaks(1500,[[0,900],[160,760],[300,880],[470,640],[640,860],[820,700],[1080,880]],'#3C5488',true)}${peaks(1560,[[0,1120],[200,1000],[380,1110],[560,980],[760,1100],[940,1010],[1080,1080]],'#2A3E6E',true)}</g>
+<g id="Atemple" transform="translate(540 1600) scale(.95)">${temple}${caps}</g>
+<rect y="1595" width="1080" height="400" fill="url(#snowG)"/><path d="M0 1600 Q270 1570 540 1596 Q810 1620 1080 1588 L1080 1640 L0 1640Z" fill="#F7FAFF"/>
+<rect width="1080" height="1920" fill="#1A2E66" opacity=".22" style="mix-blend-mode:multiply"/></g>`;
+// ---------- map (scenes B & E) ----------
+const pj=(lon,lat)=>[140+(lon-78.95)*1700, 800+(30.80-lat)*1950];
+const PL={ked:[79.067,30.735,'केदारनाथ','पीठ'],ukh:[79.095,30.517,'ऊखीमठ',''],tun:[79.215,30.489,'तुंगनाथ','भुजाएँ'],rud:[79.318,30.533,'रुद्रनाथ','मुख'],mad:[79.216,30.637,'मध्यमहेश्वर','नाभि'],kal:[79.423,30.577,'कल्पेश्वर','जटाएँ']};
+for(const k in PL){const [x,y]=pj(PL[k][0],PL[k][1]);PL[k].x=x;PL[k].y=y}
+let ridges='';for(let i=0;i<70;i++){const x=40+rnd(i+40)*1000,y=660+rnd(i+77)*1000,s=18+rnd(i+3)*38;ridges+=`<path d="M${(x-s).toFixed(0)} ${(y+s*.6).toFixed(0)} L${x.toFixed(0)} ${(y-s*.6).toFixed(0)} L${(x+s).toFixed(0)} ${(y+s*.6).toFixed(0)}" fill="#203A7A" stroke="#5E86C8" stroke-width="2" opacity=".75"/><path d="M${(x-s*.35).toFixed(0)} ${(y-s*.15).toFixed(0)} L${x.toFixed(0)} ${(y-s*.6).toFixed(0)} L${(x+s*.35).toFixed(0)} ${(y-s*.15).toFixed(0)}Z" fill="#E8F2FF" opacity=".85"/>`}
+const riv=(pts,w)=>`<path d="M${pts.map(p=>pj(p[0],p[1]).map(v=>v.toFixed(0)).join(' ')).join(' L')}" fill="none" stroke="#5FB4F0" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+const rivers=riv([[79.067,30.75],[79.06,30.68],[79.04,30.62],[79.09,30.52],[79.0,30.50],[78.96,30.45],[78.98,30.38]],7)+riv([[79.50,30.70],[79.46,30.62],[79.44,30.56],[79.38,30.50],[79.30,30.44],[79.18,30.38]],9);
+const doliPath=[[79.067,30.735],[79.06,30.69],[79.04,30.64],[79.05,30.60],[79.08,30.56],[79.095,30.517]].map(p=>pj(p[0],p[1]));
+let dpl=0;const dcum=[0];for(let i=1;i<doliPath.length;i++){dpl+=Math.hypot(doliPath[i][0]-doliPath[i-1][0],doliPath[i][1]-doliPath[i-1][1]);dcum.push(dpl)}
+const doliD='M'+doliPath.map(p=>p.map(v=>v.toFixed(0)).join(' ')).join(' L');
+function doliAt(f){const d=f*dpl;let i=1;while(i<dcum.length-1&&dcum[i]<d)i++;const u=(d-dcum[i-1])/(dcum[i]-dcum[i-1]);return [doliPath[i-1][0]+(doliPath[i][0]-doliPath[i-1][0])*u,doliPath[i-1][1]+(doliPath[i][1]-doliPath[i-1][1])*u]}
+const pin=(k,col)=>{const p=PL[k];return `<g id="pin_${k}" transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)})" opacity="0"><circle r="70" fill="url(#glow)"/><circle r="17" fill="${col}" stroke="#fff" stroke-width="5"/></g>`};
+const lab=(k,dx,dy,anchor='middle',sub=true)=>{const p=PL[k];return `<g id="lab_${k}" opacity="0" transform="translate(${(p.x+dx).toFixed(0)} ${(p.y+dy).toFixed(0)})">${sub&&p[3]?`<text y="-46" font-family="Mukta" font-weight="700" font-size="40" fill="#FFB866" text-anchor="${anchor}" stroke="#0A1230" stroke-width="8" paint-order="stroke">${p[3]}</text>`:''}<text font-family="Rozha" font-size="50" fill="#F4F8FF" text-anchor="${anchor}" stroke="#0A1230" stroke-width="9" paint-order="stroke">${p[2]}</text></g>`};
+const doliIcon=`<g id="doli"><circle r="80" fill="url(#glow)"/><rect x="-34" y="-30" width="68" height="44" rx="8" fill="#C8102E" stroke="#FFD27A" stroke-width="4"/><path d="M-40 -30 Q0 -62 40 -30Z" fill="#FFB020" stroke="#7a3d00" stroke-width="3"/><line x1="-62" y1="14" x2="62" y2="14" stroke="#7a4a1c" stroke-width="7" stroke-linecap="round"/><circle cy="-62" r="6" fill="#FFD27A"/></g>`;
+const pent=['ked','mad','kal','rud','tun'];
+const pentD='M'+pent.concat(['ked']).map(k=>PL[k].x.toFixed(0)+' '+PL[k].y.toFixed(0)).join(' L');
+const sceneMap=`<g id="M" opacity="0"><rect width="1080" height="1920" fill="url(#mapG)"/>
+<g id="Mworld"><rect x="30" y="620" width="1020" height="1060" rx="40" fill="#0B1840" stroke="#6E95D6" stroke-width="3" stroke-dasharray="14 10"/>${ridges}${rivers}
+<text x="${pj(78.99,30.42)[0].toFixed(0)}" y="${pj(78.99,30.42)[1].toFixed(0)}" font-family="Mukta" font-weight="500" font-size="30" fill="#8FC8F5" transform="rotate(-62 ${pj(78.99,30.42)[0].toFixed(0)} ${pj(78.99,30.42)[1].toFixed(0)})">मंदाकिनी</text>
+<text x="${pj(79.33,30.47)[0].toFixed(0)}" y="${pj(79.33,30.47)[1].toFixed(0)}" font-family="Mukta" font-weight="500" font-size="30" fill="#8FC8F5" transform="rotate(38 ${pj(79.33,30.47)[0].toFixed(0)} ${pj(79.33,30.47)[1].toFixed(0)})">अलकनंदा</text>
+<path id="doliTrail" d="${doliD}" fill="none" stroke="#FFC46B" stroke-width="8" stroke-dasharray="4 16" stroke-linecap="round"/>
+<path id="pent" d="${pentD}" fill="#FF9A3C" fill-opacity=".10" stroke="#FFB866" stroke-width="5" stroke-dasharray="3000" stroke-dashoffset="3000"/>
+${pin('ked','#FF7A1A')}${pin('ukh','#5FB4F0')}${pin('mad','#FF7A1A')}${pin('kal','#FF7A1A')}${pin('rud','#FF7A1A')}${pin('tun','#FF7A1A')}
+${lab('ked',0,-40)}${lab('ukh',-30,80,'middle',false)}${lab('mad',30,-38)}${lab('kal',-10,-38)}${lab('rud',20,95)}${lab('tun',-20,95)}
+<g id="doliG">${doliIcon}</g>
+<g transform="translate(960 740)"><circle r="40" fill="#0B1840" stroke="#6E95D6" stroke-width="2"/><path d="M0 -30 L10 0 L0 -6 L-10 0Z" fill="#FFB866"/><text y="26" font-family="Cinzel" font-weight="700" font-size="20" fill="#CFE3FF" text-anchor="middle">N</text></g>
+<text x="70" y="1655" font-family="Mukta" font-weight="500" font-size="28" fill="#8FA8D8">गढ़वाल हिमालय, उत्तराखंड</text></g></g>`;
+// ---------- scene C: shivling ----------
+const bullD='M40 120 C40 90 70 70 110 70 C150 70 190 66 228 60 C246 40 282 28 300 50 C315 60 330 70 345 78 L372 70 L386 44 L381 75 L398 92 L406 120 C402 131 388 134 378 130 L360 124 C352 140 340 150 330 152 L322 176 L318 236 L304 236 L300 180 C270 176 220 176 170 178 L160 236 L146 236 L140 178 C110 172 80 170 70 160 L68 236 L54 236 L48 150 C38 140 34 132 40 120Z M42 118 C22 132 18 172 26 204';
+let flowers='';for(let i=0;i<26;i++){const a=Math.PI*(0.08+0.84*i/25);flowers+=`<circle cx="${(-250*Math.cos(a)).toFixed(0)}" cy="${(20-60*Math.sin(a)).toFixed(0)}" r="20" fill="${i%2?'#FF9F1C':'#FFC93C'}" stroke="#B85C00" stroke-width="2"/>`}
+const sceneC=`<g id="C" opacity="0"><rect width="1080" height="1920" fill="#120A26"/><circle cx="540" cy="1180" r="620" fill="url(#glow)" opacity=".55"/>
+<g id="Cwall">${[0,1,2,3,4,5,6,7,8,9,10,11,12].map(r=>[0,1,2,3,4,5].map(c=>`<rect x="${c*230-(r%2)*115}" y="${r*150}" width="226" height="146" fill="#2A2140" stroke="#3A2F55" stroke-width="4"/>`).join('')).join('')}</g>
+<g id="ling" transform="translate(540 1380)"><ellipse cx="0" cy="40" rx="360" ry="70" fill="#4A3A2A"/><ellipse cx="0" cy="20" rx="330" ry="56" fill="#C69036" stroke="#6b4a12" stroke-width="4"/>
+<path d="M-260 10 C-240 -70 -170 -230 -60 -300 C-10 -330 40 -300 90 -240 C150 -160 210 -70 250 10Z" fill="url(#stone)" stroke="#2a2420" stroke-width="5"/>
+<path d="M-150 -120 C-80 -170 60 -170 140 -110" stroke="#F4EBDD" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-170 -80 C-90 -130 80 -130 165 -70" stroke="#F4EBDD" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-185 -40 C-100 -90 95 -90 185 -30" stroke="#F4EBDD" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-100" r="16" fill="#D7261E"/>
+${flowers}</g>
+<g id="bullGhost" transform="translate(150 900) scale(1.95)" opacity="0"><path d="${bullD}" fill="none" stroke="#9FD0FF" stroke-width="3.5" stroke-dasharray="10 8"/></g>
+<g transform="translate(150 1560)"><circle r="60" fill="url(#glow)"/><path d="M-22 0 Q0 -50 22 0Z" fill="#FFD27A"/><ellipse cy="4" rx="34" ry="12" fill="#B8741A"/></g>
+<g transform="translate(930 1560)"><circle r="60" fill="url(#glow)"/><path d="M-22 0 Q0 -50 22 0Z" fill="#FFD27A"/><ellipse cy="4" rx="34" ry="12" fill="#B8741A"/></g></g>`;
+// ---------- scene D: story at dusk ----------
+const person=(x,y,s,col='#170C2A')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${col}"><circle cx="0" cy="-150" r="22"/><path d="M-26 -126 L26 -126 L34 -50 L20 -50 L14 0 L2 0 L0 -44 L-2 0 L-14 0 L-20 -50 L-34 -50Z"/><path d="M0 -176 L-6 -192 L6 -192Z"/></g>`;
+const bhima=`<g fill="#120822"><circle cx="0" cy="-300" r="38"/><path d="M-30 -326 L-26 -370 L-12 -356 L0 -392 L12 -356 L26 -370 L30 -326Z"/><rect x="-14" y="-268" width="28" height="22"/><path d="M-96 -252 Q0 -282 96 -252 L64 -124 Q0 -112 -64 -124Z"/><path d="M-66 -126 L66 -126 L86 -40 L42 -40 L38 0 L10 0 L4 -62 L-4 -62 L-10 0 L-38 0 L-42 -40 L-86 -40Z"/><path d="M84 -250 Q160 -232 236 -206 L230 -184 Q156 -204 76 -214Z"/><circle cx="240" cy="-194" r="17"/><path d="M-86 -246 Q-124 -282 -134 -332 L-112 -338 Q-102 -294 -70 -260Z"/><g transform="translate(-124 -336) rotate(-22)"><rect x="-8" y="-110" width="16" height="120" rx="6"/><ellipse cx="0" cy="-140" rx="40" ry="52"/><path d="M-40 -140 h80 M-34 -116 h68 M-34 -164 h68" stroke="#3A2558" stroke-width="4"/><circle cy="-196" r="8"/></g></g><path d="M-96 -252 Q0 -282 96 -252" fill="none" stroke="#FFB866" stroke-width="3" opacity=".6"/>`;
+const sceneD=`<g id="D" opacity="0"><rect width="1080" height="1920" fill="url(#skyD)"/><circle cx="540" cy="1250" r="160" fill="#FFD9A0" opacity=".85"/><circle cx="540" cy="1250" r="420" fill="url(#glow)" opacity=".6"/>
+${peaks(1500,[[0,1000],[180,820],[330,980],[520,760],[700,960],[880,800],[1080,960]],'#5A3E7A',true)}${peaks(1560,[[0,1240],[220,1130],[420,1230],[640,1110],[860,1230],[1080,1150]],'#3A2558',false)}
+<g id="pandavas" opacity="0">${[0,1,2,3,4].map(i=>person(90+i*62,1520,0.78+(i==1?0.12:0)-(i>2?0.1:0))).join('')}</g>
+<g clip-path="url(#earthClip)"><g id="bull" transform="translate(560 1260) scale(1.2)" opacity="0"><path d="${bullD}" fill="#F3F7FF" stroke="#FFFFFF" stroke-width="4"/><circle cx="388" cy="96" r="5" fill="#3A2558"/></g></g>
+<g id="burst" opacity="0"><circle cx="830" cy="1500" r="260" fill="url(#glow)"/></g>
+<g id="bhima" transform="translate(-300 1560)">${bhima}</g>
+<rect y="1500" width="1080" height="420" fill="#21143A"/><path d="M0 1500 Q540 1480 1080 1500" stroke="#8C6BC0" stroke-width="3" fill="none"/>
+<g id="hump" opacity="0" transform="translate(830 1500)"><path d="M-130 0 C-100 -70 -40 -120 10 -110 C60 -100 100 -50 130 0Z" fill="url(#stone)" stroke="#FFE2A8" stroke-width="4"/></g></g>`;
+// ---------- scene F: outro ----------
+let mandala='';for(let i=0;i<24;i++){const a=i*15;mandala+=`<path d="M0 -330 Q30 -250 0 -170 Q-30 -250 0 -330Z" transform="rotate(${a})" fill="none" stroke="#FFB866" stroke-width="2.5" opacity=".55"/>`}
+const sceneF=`<g id="F" opacity="0"><rect width="1080" height="1920" fill="#0A1230"/><g id="Fmtn" opacity=".9">${peaks(1920,[[0,1500],[200,1320],[400,1460],[600,1280],[800,1440],[1080,1300]],'#1E3266',true)}</g>
+<g id="mand" transform="translate(540 610)">${mandala}<circle r="160" fill="none" stroke="#9CC8F2" stroke-width="2" opacity=".5"/></g></g>`;
+// ---------- overlays ----------
+let flakes='';for(let i=0;i<150;i++)flakes+=`<circle class="fl" r="${(2+rnd(i+1300)*5).toFixed(1)}" fill="#fff" opacity="${(.45+rnd(i+1700)*.5).toFixed(2)}"/>`;
+const svg=document.getElementById('svg');
+svg.innerHTML=`<defs>${defs}</defs>${sceneA}${sceneMap}${sceneC}${sceneD}${sceneF}<g id="snow">${flakes}</g><rect width="1080" height="1920" fill="url(#vig)"/>
+<rect x="0" y="0" width="1080" height="10" fill="#0A1230" opacity=".5"/><rect id="prog" x="0" y="0" width="0" height="10" fill="#FF9A3C"/>
+<g transform="translate(540 92)"><rect x="-190" y="-34" width="380" height="64" rx="32" fill="#0A1230" opacity=".55" stroke="#9CC8F2" stroke-opacity=".5"/><text y="12" font-family="Mukta" font-weight="700" font-size="32" fill="#DDEEFF" text-anchor="middle">१२ ज्योतिर्लिंग · Ep 1</text></g>`;
+const $=id=>document.getElementById(id);
+const FL=[...document.querySelectorAll('.fl')],ST=[...document.querySelectorAll('.st')];
+const DUR=39;
+const TX=['tA1','tA2','tB1','tB2','tC1','tD1','tD2','tD3','tD4','tE1','tE2','tF1','tF2','tF3'].map(id=>[id,$(id)]);
+// text windows (seconds, already including voice delay)
+const TW={tA1:[0.15,4.05],tA2:[4.1,6.0],tB1:[6.15,11.2],tB2:[8.7,11.2],tC1:[11.4,15.6],tD1:[15.8,18.2],tD2:[18.25,22.3],tD3:[22.5,23.75],tD4:[23.85,25.7],tE1:[26.0,31.4],tE2:[31.6,33.2],tF1:[33.3,39.5],tF2:[34.0,39.5],tF3:[35.8,39.5]};
+const seg=(t,a,b,f=.4)=>win(t,a,b,f);
+window.setT=function(t){
+  $('prog').setAttribute('width',(1080*cl(t/DUR)).toFixed(1));
+  // scene opacities
+  const oA=seg(t,-1,6.15,.35),oM=Math.max(seg(t,5.95,11.35,.35),seg(t,25.75,33.3,.35)),oC=seg(t,11.2,15.8,.3),oD=seg(t,15.6,25.95,.3),oF=seg(t,33.1,60,.4);
+  $('A').setAttribute('opacity',oA);$('M').setAttribute('opacity',oM);$('C').setAttribute('opacity',oC);$('D').setAttribute('opacity',oD);$('F').setAttribute('opacity',oF);
+  // A: slow push-in, twinkle
+  const z=1+0.07*cl(t/6);$('Atemple').setAttribute('transform',`translate(540 ${1600+20*cl(t/6)}) scale(${(.95*z).toFixed(4)})`);
+  $('Amtn').setAttribute('transform',`translate(0 ${(-20*cl(t/6)).toFixed(1)})`);
+  ST.forEach((s,i)=>s.setAttribute('opacity',(.35+.65*Math.abs(Math.sin(t*1.3+i))).toFixed(2)));
+  // map
+  const inE=t>20;
+  const zm=inE?1+0.04*cl((t-25.8)/7):1.08-0.08*ease((t-6)/2);
+  $('Mworld').setAttribute('transform',`translate(540 1150) scale(${zm.toFixed(4)}) translate(-540 -1150)`);
+  const df=ease((t-6.6)/3.0);
+  const [dx,dy]=doliAt(df);$('doliG').setAttribute('transform',`translate(${dx.toFixed(1)} ${(dy-30+Math.sin(t*8)*3).toFixed(1)}) scale(.8)`);
+  $('doliG').setAttribute('opacity',inE?0:cl((t-6.3)/.3));
+  $('doliTrail').setAttribute('stroke-dasharray',inE?'0 9999':'4 16');$('doliTrail').setAttribute('opacity',inE?0:cl((t-6.6)/.5));
+  const show=(id,a,pop=true)=>{const p=cl((t-a)/.35);const el=$(id);el.setAttribute('opacity',p);if(pop&&el.id.startsWith('pin_')){const base=el.getAttribute('transform').split(')')[0]+')';el.setAttribute('transform',`${base} scale(${(0.4+0.6*ease(p)+0.12*Math.sin(cl((t-a)/.5)*Math.PI)).toFixed(3)})`)}};
+  if(!inE){show('pin_ked',6.2);show('lab_ked',6.3);show('pin_ukh',9.3);show('lab_ukh',9.4);['mad','kal','rud','tun'].forEach(k=>{$('pin_'+k).setAttribute('opacity',0);$('lab_'+k).setAttribute('opacity',0)});$('pent').setAttribute('opacity',0);$('lab_ked').querySelector('text').setAttribute('opacity',0)}
+  else{$('pin_ukh').setAttribute('opacity',.35);$('lab_ukh').setAttribute('opacity',.35);show('pin_ked',26.1);show('lab_ked',26.2);$('lab_ked').querySelector('text').setAttribute('opacity',1);
+    [['tun',28.4],['rud',28.95],['mad',29.5],['kal',30.0]].forEach(([k,a])=>{show('pin_'+k,a);show('lab_'+k,a+.05)});
+    $('pent').setAttribute('opacity',cl((t-30.4)/.3));$('pent').setAttribute('stroke-dashoffset',(3000*(1-ease((t-30.4)/1.2))).toFixed(0));}
+  // C
+  $('ling').setAttribute('transform',`translate(540 ${1380+10*Math.sin(t)}) scale(${(1+0.05*cl((t-11.3)/4)).toFixed(4)})`);
+  $('bullGhost').setAttribute('opacity',(0.9*cl((t-13.6)/.5)).toFixed(2));
+  // D
+  $('pandavas').setAttribute('opacity',cl((t-16.2)/.6)*(1-cl((t-21.8)/.5)));
+  $('pandavas').setAttribute('transform',`translate(${(40*cl((t-16)/6)).toFixed(1)} 0)`);
+  const bx=560-60*cl((t-18.4)/4);$('bull').setAttribute('opacity',cl((t-18.4)/.6));
+  const sink=ease((t-23.9)/1.4)*300;
+  $('bull').setAttribute('transform',`translate(${bx.toFixed(1)} ${(1260+sink).toFixed(1)}) scale(1.2)`);
+  const bh=ease((t-22.3)/.7);$('bhima').setAttribute('transform',`translate(${(-320+600*bh).toFixed(1)} 1560) scale(${(1+0.04*Math.sin(cl((t-22.9)/.4)*Math.PI)).toFixed(3)})`);
+  $('bhima').setAttribute('opacity',1-cl((t-24.6)/.6));
+  $('burst').setAttribute('opacity',(Math.sin(cl((t-23.8)/1.6)*Math.PI)).toFixed(3));
+  $('hump').setAttribute('opacity',cl((t-24.9)/.5));
+  // F
+  $('mand').setAttribute('transform',`translate(540 610) rotate(${(t*6).toFixed(2)}) scale(${(0.9+0.1*ease((t-33.2)/1)).toFixed(3)})`);
+  // snow (lighter during D at dusk)
+  const sn=t<15.6||t>25.9?1:0.25;
+  FL.forEach((f,i)=>{const sp=60+rnd(i+11)*90;const x=(rnd(i+21)*1180-50+Math.sin(t*0.8+i)*30)%1080;const y=((rnd(i+31)*2000+t*sp)%2000)-40;f.setAttribute('cx',x.toFixed(1));f.setAttribute('cy',y.toFixed(1));});
+  $('snow').setAttribute('opacity',sn);
+  // texts
+  TX.forEach(([id,el])=>{const [a,b]=TW[id];const o=win(t,a,b,.25);el.style.opacity=o;el.style.transform=`translateY(${((1-ease((t-a)/.35))*40).toFixed(1)}px) scale(${(0.94+0.06*ease((t-a)/.35)).toFixed(3)})`});
+};
+window.ready=document.fonts.ready.then(()=>{setT(0);return true});
+</script></body></html>
