@@ -37,10 +37,9 @@ tools/finish.sh voice.mp3 "tools/music/Bhakti Sandhya - Raag Yaman.m4a" DUR out 
 Music: Shiv Dhyan (Shiv), Bhakti Sandhya (general), Himalaya (yatra/mountains), Utsav (festivals).
 Check: open 3–4 frames of the final file; loudness about -14 LUFS.
 
-## 6. Approval and posting
-Nothing posts publicly without the owner's OK.
-- Put the finished video in `staging/YYYY-MM-DD-{am|noon|eve}/video.mp4` with `meta.json` (title, description, ig_caption, video_url, publish "public"), push, set the Sheet Status to "Video ready", and send the video to the owner.
-- When the owner approves (Status "Approved" in the Sheet, or OK in chat), `git mv staging/<slot> queue/<slot>`, change video_url to the queue path, push, set Status "Scheduled".
+## 6. Posting (automatic since 21 Dec 2026)
+The owner chose automatic posting. Put the finished video straight into `queue/YYYY-MM-DD-{am|noon|eve}/video.mp4` with `meta.json` (title, description, ig_caption, video_url, publish "public"), push, check both raw URLs return 200, and set the Sheet Status to "Scheduled". A reel with any doubt (unverified fact, bad frame) goes to `staging/` instead, and the owner is told why.
 - Make scenario 9003726 posts queue/<today>-<slot> at 07:55 / 12:25 / 17:25 IST to YouTube and Instagram. After it posts, remove the queue folder and set Status "Posted".
+- The owner can stop a reel by changing its Status in the Sheet; if a queued reel's Status is no longer "Scheduled", remove its queue folder.
 
 meta.json video_url format: `https://raw.githubusercontent.com/ritz1116/sanatan-shorts/main/queue/<slot>/video.mp4`
