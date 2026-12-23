@@ -25,6 +25,7 @@ An HTML page in 1080×1920 that defines `window.setT(t)` (draws the frame at tim
 - `templates/kharmas_list_body.html` – illustrated dawn-on-ghats scene with do/don't lists (combine: `cat head.html kharmas_list_body.html > page.html`).
 - `templates/shloka_card.html` – night-to-dawn, mandala, shloka card.
 - `templates/papercut_surya/page.html` – layered paper-cut style on canvas (Bal Hanuman, Surya face, cloud wipes); used 22 Dec 2026.
+- `templates/kashi_postcard/` – vintage screen-print travel postcard (Kashi skyline, trishul in pralaya, stamps); used 24 Dec 2026.
 - `templates/map/map.html` – India map journey with temple icons (`kit.js` has the temple drawing kit).
 EVERY reel must look different from the last few (YouTube refuses to pay for template-looking channels): change palette, setting, layout, motion and illustration each time.
 
