@@ -26,6 +26,8 @@ An HTML page in 1080×1920 that defines `window.setT(t)` (draws the frame at tim
 - `templates/shloka_card.html` – night-to-dawn, mandala, shloka card.
 - `templates/papercut_surya/page.html` – layered paper-cut style on canvas (Bal Hanuman, Surya face, cloud wipes); used 22 Dec 2026.
 - `templates/kashi_postcard/` – vintage screen-print travel postcard (Kashi skyline, trishul in pralaya, stamps); used 24 Dec 2026.
+- `templates/pichwai_tulsi/` – Pichwai temple-cloth look (deep green, gold, lotus pond, tulsi chaura); used 25 Dec 2026 am.
+- `templates/puppet_ravan/` – shadow-puppet (Tholu Bommalata) look: backlit amber screen, leather puppets with punched holes and rods, ten-headed Ravana; used 25 Dec 2026 eve.
 - `templates/map/map.html` – India map journey with temple icons (`kit.js` has the temple drawing kit).
 EVERY reel must look different from the last few (YouTube refuses to pay for template-looking channels): change palette, setting, layout, motion and illustration each time.
 
