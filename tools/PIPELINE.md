@@ -37,8 +37,8 @@ EVERY reel must look different from the last few (YouTube refuses to pay for tem
 ```
 python tools/cap.py page.html out stills 2 8 15 25 33      # look at these before the full render
 python tools/cap.py page.html out full 0 18 0 & python tools/cap.py page.html out full 18 DUR 1 & wait
-tools/finish.sh voice.mp3   # OUTDIR must be an absolute path (concat list paths)
-#  "tools/music/Bhakti Sandhya - Raag Yaman.m4a" DUR out "Name.mp4" 500 20
+tools/finish.sh voice.mp3 "tools/music/Bhakti Sandhya - Raag Yaman.m4a" DUR "$PWD/out" "Name.mp4" 500 20   # OUTDIR must be absolute
+# long voice? python tools/tighten.py WORKDIR 1.15  (needs WORKDIR/voice.mp3 + words.json [[word,start],...]; writes voice_t.mp3, words_t.json)
 ```
 Music: Shiv Dhyan (Shiv), Bhakti Sandhya (general), Himalaya (yatra/mountains), Utsav (festivals).
 Check: open 3–4 frames of the final file; loudness about -14 LUFS.
