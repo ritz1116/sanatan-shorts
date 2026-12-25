@@ -28,6 +28,8 @@ An HTML page in 1080×1920 that defines `window.setT(t)` (draws the frame at tim
 - `templates/kashi_postcard/` – vintage screen-print travel postcard (Kashi skyline, trishul in pralaya, stamps); used 24 Dec 2026.
 - `templates/pichwai_tulsi/` – Pichwai temple-cloth look (deep green, gold, lotus pond, tulsi chaura); used 25 Dec 2026 am.
 - `templates/puppet_ravan/` – shadow-puppet (Tholu Bommalata) look: backlit amber screen, leather puppets with punched holes and rods, ten-headed Ravana; used 25 Dec 2026 eve.
+- `templates/pahari_yamunotri/` – Pahari/Garhwal miniature look: cream paper, vermilion+gold border, ochre inscription band, sage hills, indigo snow peaks, walking pilgrim; used 26 Dec 2026 am.
+- `templates/kalighat_sindoor/` – Kalighat pat look: warm white paper, bold black brush outlines, flat vermilion/indigo/ochre, almond eyes, torn indigo text strips; used 26 Dec 2026 eve.
 - `templates/map/map.html` – India map journey with temple icons (`kit.js` has the temple drawing kit).
 EVERY reel must look different from the last few (YouTube refuses to pay for template-looking channels): change palette, setting, layout, motion and illustration each time.
 
@@ -35,7 +37,8 @@ EVERY reel must look different from the last few (YouTube refuses to pay for tem
 ```
 python tools/cap.py page.html out stills 2 8 15 25 33      # look at these before the full render
 python tools/cap.py page.html out full 0 18 0 & python tools/cap.py page.html out full 18 DUR 1 & wait
-tools/finish.sh voice.mp3 "tools/music/Bhakti Sandhya - Raag Yaman.m4a" DUR out "Name.mp4" 500 20
+tools/finish.sh voice.mp3   # OUTDIR must be an absolute path (concat list paths)
+#  "tools/music/Bhakti Sandhya - Raag Yaman.m4a" DUR out "Name.mp4" 500 20
 ```
 Music: Shiv Dhyan (Shiv), Bhakti Sandhya (general), Himalaya (yatra/mountains), Utsav (festivals).
 Check: open 3–4 frames of the final file; loudness about -14 LUFS.
