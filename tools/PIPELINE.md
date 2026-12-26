@@ -30,6 +30,7 @@ An HTML page in 1080×1920 that defines `window.setT(t)` (draws the frame at tim
 - `templates/puppet_ravan/` – shadow-puppet (Tholu Bommalata) look: backlit amber screen, leather puppets with punched holes and rods, ten-headed Ravana; used 25 Dec 2026 eve.
 - `templates/pahari_yamunotri/` – Pahari/Garhwal miniature look: cream paper, vermilion+gold border, ochre inscription band, sage hills, indigo snow peaks, walking pilgrim; used 26 Dec 2026 am.
 - `templates/kalighat_sindoor/` – Kalighat pat look: warm white paper, bold black brush outlines, flat vermilion/indigo/ochre, almond eyes, torn indigo text strips; used 26 Dec 2026 eve.
+- `templates/sohrai_baidyanath/` – Sohrai/Khovar wall-painting look (Jharkhand): terracotta mud wall, rice-paste white lines, comb-scratched borders, chalk India map (uses ../map/mapdata.js), Sohrai cattle, kanwar route; used 27 Dec 2026 eve.
 - `templates/map/map.html` – India map journey with temple icons (`kit.js` has the temple drawing kit).
 EVERY reel must look different from the last few (YouTube refuses to pay for template-looking channels): change palette, setting, layout, motion and illustration each time.
 
