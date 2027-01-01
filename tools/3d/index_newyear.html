@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Rozha;src:url(/fonts/rozha-one-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF;}
+@font-face{font-family:Rozha;src:url(/fonts/rozha-one-latin-400-normal.woff2);}
+@font-face{font-family:Tiro;src:url(/fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF;}
+@font-face{font-family:Tiro;src:url(/fonts/tiro-devanagari-hindi-latin-400-normal.woff2);}
+@font-face{font-family:Mukta;font-weight:500;src:url(/fonts/mukta-devanagari-500-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:500;src:url(/fonts/mukta-latin-500-normal.woff2);}
+@font-face{font-family:Mukta;font-weight:700;src:url(/fonts/mukta-devanagari-700-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:700;src:url(/fonts/mukta-latin-700-normal.woff2);}
+@font-face{font-family:Cinzel;font-weight:700;src:url(/fonts/cinzel-latin-700-normal.woff2);}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0}
+svg.l{position:absolute;left:0;top:0}
+.ov{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+.gold{background:linear-gradient(180deg,#FFF6CF 0%,#F8DA7A 40%,#DFA23A 64%,#FFE6A0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h{font-family:Rozha;line-height:1.15;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.b{font-family:Mukta;font-weight:500;color:#F6EBDD;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.sh{font-family:Tiro;line-height:1.35}
+.badge{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:14px 38px;border:2px solid rgba(240,200,110,.75);border-radius:60px;font-family:Mukta;font-weight:700;font-size:40px;color:#FBE3A6;background:rgba(20,12,40,.45);letter-spacing:1px;white-space:nowrap}
+.panel{position:absolute;left:90px;width:900px;border-radius:36px;background:linear-gradient(180deg,rgba(40,22,70,.72),rgba(18,10,38,.78));border:3px solid rgba(232,190,100,.85);box-shadow:0 0 0 10px rgba(232,190,100,.12),0 30px 80px rgba(0,0,0,.5);opacity:0}
+.pt{display:flex;align-items:center;gap:34px;position:absolute;left:110px;width:860px;opacity:0}
+.med{flex:none;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE9A8,#D99A2E 70%,#A8661A);display:flex;align-items:center;justify-content:center;font-family:Rozha;font-size:70px;color:#3a1d08;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ptx{font-family:Mukta;font-weight:700;font-size:62px;color:#FFF3DC;text-align:left;line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.ptx small{display:block;font-weight:500;font-size:40px;color:#F2CF8A}
+</style></head><body><style>
+#stage{background:#000}
+.t{position:absolute;left:0;width:1080px;text-align:center;opacity:0;will-change:opacity,filter,transform}
+.tiro{font-family:Tiro}
+.gg{background:linear-gradient(180deg,#fff8e1 0%,#ffe2a0 38%,#e9b45a 70%,#fff0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glow{filter:drop-shadow(0 0 18px rgba(255,190,90,.55)) drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.sub{font-family:Mukta;font-weight:500;color:#fff1da;letter-spacing:6px;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.line{position:absolute;left:390px;width:300px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,215,140,.9),transparent);opacity:0}
+</style><div id="stage"><div id="gl" style="position:absolute;left:0;top:0"></div>
+<div class="t" id="y26" style="top:560px;font-family:Cinzel;font-weight:700;font-size:210px;letter-spacing:18px;color:rgba(220,228,255,.92);text-shadow:0 0 30px rgba(160,180,255,.5)">2026</div>
+<div class="t sub" id="k1" style="top:360px;font-size:44px">नए साल की पहली किरण</div>
+<div class="line" id="ln1" style="top:430px"></div>
+<div class="t tiro gg glow" id="b0n" style="top:520px;font-size:130px"></div>
+<div class="t sub" id="b0s" style="top:700px;font-size:50px"></div>
+<div class="t tiro gg glow" id="f1" style="top:300px;font-size:150px;line-height:1.1">शुभ नव वर्ष</div>
+<div class="t glow" id="f2" style="top:490px;font-family:Cinzel;font-weight:700;font-size:170px;letter-spacing:22px" ><span class="gg">2027</span></div>
+<div class="line" id="ln2" style="top:700px"></div>
+<div class="t sub" id="f3" style="top:735px;font-size:44px;letter-spacing:3px;line-height:1.5">भगवान का आशीर्वाद सदा आप पर बना रहे</div>
+<div class="t sub" id="f4" style="top:1790px;font-size:34px;letter-spacing:4px;color:#ffe2ad">@sanatanadventures</div>
+</div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>1-Math.pow(1-cl(x),3);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const env=(t,a,b,d=.6)=>Math.min(eo((t-a)/d),1-ease((t-b+d)/d));
+const D=21;
+function txt(id,t,a,b,d=.7,dy=24){const e=$(id),v=env(t,a,b,d);e.style.opacity=v;const bl=(1-eo((t-a)/d))*10+(t>b-d?ease((t-b+d)/d)*8:0);e.style.filter=(e.classList.contains('glow')?'drop-shadow(0 0 18px rgba(255,190,90,.55)) drop-shadow(0 4px 14px rgba(0,0,0,.6)) ':'')+`blur(${bl.toFixed(2)}px)`;e.style.transform=`translateY(${(1-eo((t-a)/d))*dy}px) scale(${lerp(1.04,1,eo((t-a)/d))})`}
+const BL=[['श्री गणेश','शुभ आरंभ'],['महादेव','अनंत कृपा'],['श्री कृष्ण','प्रेम और आनंद'],['हनुमान जी','साहस और शक्ति'],['माँ लक्ष्मी','सुख-समृद्धि']];
+window.setText=function(t){
+  const e=$('y26');const v=env(t,.3,2.6,.8);e.style.opacity=v;e.style.filter=`blur(${(t>1.8?(t-1.8)*6:0).toFixed(2)}px)`;e.style.letterSpacing=`${18+Math.max(0,t-1.8)*20}px`;
+  txt('k1',t,6.2,9.2);const l1=$('ln1');l1.style.opacity=env(t,6.6,9.2)*0.9;l1.style.transform=`scaleX(${eo((t-6.6)/1)})`;
+  const i=Math.floor((t-9.2)/1.2);
+  if(t>=9.2&&t<15.2){$('b0n').textContent=BL[i][0];$('b0s').textContent=BL[i][1];const a=9.2+i*1.2;txt('b0n',t,a,a+1.2,.35,16);txt('b0s',t,a+.12,a+1.2,.35,10)} else {$('b0n').style.opacity=0;$('b0s').style.opacity=0}
+  txt('f1',t,15.6,D+2,.9,30);txt('f2',t,16.4,D+2,.9,20);const l2=$('ln2');l2.style.opacity=env(t,17.2,D+2)*0.9;l2.style.transform=`scaleX(${eo((t-17.2)/1)})`;
+  txt('f3',t,17.6,D+2);txt('f4',t,18.6,D+2,.8,10);
+  $('stage').style.filter=`brightness(${1-ease((t-(D-.7))/.7)})`;
+};
+</script>
+<script type="module" src="/scene.js"></script></body></html>

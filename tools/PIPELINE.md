@@ -10,7 +10,10 @@ pip install playwright --break-system-packages && python -m playwright install -
 ```
 
 
-## Look and feel (owner's decision, 1 Jan 2027): cinematic, not "cards"
+## Look and feel (owner's decision, 1 Jan 2027): REAL 3D, not drawn 2D
+UPDATE 1 Jan 2027: the owner said the 2D cinematic version still looks the same. All new videos are built as real 3D scenes with Three.js: see tools/3d/README.md. The 2D notes below are only a fallback.
+
+### (fallback) cinematic 2D
 The owner disliked the old UI (boxed cards, pills, flat illustration). Every new video uses a cinematic look, free and code-drawn, following the saved skill "realistic-video-look":
 - A real-feeling scene as the base (landscape, temple, river/lake, sky) with camera push-in; never boxed cards or pill lists.
 - Text: one short line at a time, centred, elegant serif (Tiro Devanagari for Hindi, Cinzel for numbers/Latin), gold gradient with soft glow, fading in from a slight blur. No badges or boxes.
