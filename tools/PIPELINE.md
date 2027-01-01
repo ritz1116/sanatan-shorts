@@ -9,6 +9,15 @@ pip install playwright --break-system-packages && python -m playwright install -
 # ffmpeg and bc must be installed (apt-get install -y ffmpeg bc if missing)
 ```
 
+
+## Look and feel (owner's decision, 1 Jan 2027): cinematic, not "cards"
+The owner disliked the old UI (boxed cards, pills, flat illustration). Every new video uses a cinematic look, free and code-drawn, following the saved skill "realistic-video-look":
+- A real-feeling scene as the base (landscape, temple, river/lake, sky) with camera push-in; never boxed cards or pill lists.
+- Text: one short line at a time, centred, elegant serif (Tiro Devanagari for Hindi, Cinzel for numbers/Latin), gold gradient with soft glow, fading in from a slight blur. No badges or boxes.
+- Use the 2D realism techniques: textured surfaces (noise), light/shadow side shading and rim light, contact shadows (AO), sky-driven lighting, soft shadows, water reflection with ripples, glow through petals/flames, dust/embers/mist particles, volumetric god rays, motion blur, colour grade with grain and vignette.
+- Reference template: `templates/cinematic_lake_newyear.html` (sunrise over Himalaya, temple on a lake, floating diyas, petals). Change the scene each time (ghats, forest temple, river, night aarti, snow), keep the finish.
+- Grade in ffmpeg after rendering: `tmix=frames=2:weights='1 1',eq=contrast=1.06:saturation=1.08,curves=r='0/0.02 0.5/0.52 1/1':b='0/0.05 0.5/0.47 1/0.93',noise=alls=7:allf=t,format=yuv420p`
+
 ## 1. Pick the reel
 Content calendar Sheet (Claude_Docs tools, container {"kind":"project","id":"fa872414-3e3c-4aa8-86b6-f25337ff3cdd"}, engine "workbook"), tab "Calendar". Take tomorrow's rows whose Posting is "Auto". Title is column E, caption column L, post time column H (07:55 → am, 12:25 → noon, 17:25 → eve), animation style column O. Also read the "Trend ideas" tab for fresher angles.
 

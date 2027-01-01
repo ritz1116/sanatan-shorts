@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Rozha;src:url(../fonts/rozha-one-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF;}
+@font-face{font-family:Rozha;src:url(../fonts/rozha-one-latin-400-normal.woff2);}
+@font-face{font-family:Tiro;src:url(../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2);unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A8E0-A8FF;}
+@font-face{font-family:Tiro;src:url(../fonts/tiro-devanagari-hindi-latin-400-normal.woff2);}
+@font-face{font-family:Mukta;font-weight:500;src:url(../fonts/mukta-devanagari-500-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:500;src:url(../fonts/mukta-latin-500-normal.woff2);}
+@font-face{font-family:Mukta;font-weight:700;src:url(../fonts/mukta-devanagari-700-normal.woff2);unicode-range:U+0900-097F,U+200C-200D,U+25CC;}
+@font-face{font-family:Mukta;font-weight:700;src:url(../fonts/mukta-latin-700-normal.woff2);}
+@font-face{font-family:Cinzel;font-weight:700;src:url(../fonts/cinzel-latin-700-normal.woff2);}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:0}
+svg.l{position:absolute;left:0;top:0}
+.ov{position:absolute;left:0;width:1080px;text-align:center;opacity:0}
+.gold{background:linear-gradient(180deg,#FFF6CF 0%,#F8DA7A 40%,#DFA23A 64%,#FFE6A0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h{font-family:Rozha;line-height:1.15;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.b{font-family:Mukta;font-weight:500;color:#F6EBDD;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.sh{font-family:Tiro;line-height:1.35}
+.badge{position:absolute;left:50%;top:150px;transform:translateX(-50%);padding:14px 38px;border:2px solid rgba(240,200,110,.75);border-radius:60px;font-family:Mukta;font-weight:700;font-size:40px;color:#FBE3A6;background:rgba(20,12,40,.45);letter-spacing:1px;white-space:nowrap}
+.panel{position:absolute;left:90px;width:900px;border-radius:36px;background:linear-gradient(180deg,rgba(40,22,70,.72),rgba(18,10,38,.78));border:3px solid rgba(232,190,100,.85);box-shadow:0 0 0 10px rgba(232,190,100,.12),0 30px 80px rgba(0,0,0,.5);opacity:0}
+.pt{display:flex;align-items:center;gap:34px;position:absolute;left:110px;width:860px;opacity:0}
+.med{flex:none;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFE9A8,#D99A2E 70%,#A8661A);display:flex;align-items:center;justify-content:center;font-family:Rozha;font-size:70px;color:#3a1d08;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ptx{font-family:Mukta;font-weight:700;font-size:62px;color:#FFF3DC;text-align:left;line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+.ptx small{display:block;font-weight:500;font-size:40px;color:#F2CF8A}
+</style></head><body>
+<style>
+#stage{background:#000}
+.t{position:absolute;left:0;width:1080px;text-align:center;opacity:0;will-change:opacity,filter,transform}
+.tiro{font-family:Tiro}
+.gg{background:linear-gradient(180deg,#fff8e1 0%,#ffe2a0 38%,#e9b45a 70%,#fff0c8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glow{filter:drop-shadow(0 0 18px rgba(255,190,90,.55)) drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.sub{font-family:Mukta;font-weight:500;color:#fff1da;letter-spacing:6px;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.line{position:absolute;left:390px;width:300px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,215,140,.9),transparent);opacity:0}
+</style>
+<div id="stage">
+<canvas id="c" width="1080" height="1920" style="position:absolute;left:0;top:0"></canvas>
+<div class="t" id="y26" style="top:560px;font-family:Cinzel;font-weight:700;font-size:210px;letter-spacing:18px;color:rgba(220,228,255,.92);text-shadow:0 0 30px rgba(160,180,255,.5)">2026</div>
+<div class="t sub" id="k1" style="top:360px;font-size:44px">नए साल की पहली किरण</div>
+<div class="line" id="ln1" style="top:430px"></div>
+<div class="t tiro gg glow" id="b0n" style="top:520px;font-size:130px"></div>
+<div class="t sub" id="b0s" style="top:700px;font-size:50px"></div>
+<div class="t tiro gg glow" id="f1" style="top:300px;font-size:150px;line-height:1.1">शुभ नव वर्ष</div>
+<div class="t glow" id="f2" style="top:490px;font-family:Cinzel;font-weight:700;font-size:170px;letter-spacing:22px" ><span class="gg">2027</span></div>
+<div class="line" id="ln2" style="top:700px"></div>
+<div class="t sub" id="f3" style="top:735px;font-size:44px;letter-spacing:3px;line-height:1.5">भगवान का आशीर्वाद सदा आप पर बना रहे</div>
+<div class="t sub" id="f4" style="top:1790px;font-size:34px;letter-spacing:4px;color:#ffe2ad">@sanatanadventures</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>1-Math.pow(1-cl(x),3);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const env=(t,a,b,d=.6)=>Math.min(eo((t-a)/d),1-ease((t-b+d)/d));
+const D=21, W=1080, H=1920, HZ=1180; // horizon (water line)
+const R=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(777);
+const mk=(w=W,h=H)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]};
+// ---------- value noise texture ----------
+function noiseCanvas(w,h,scale,oct){const [c,x]=mk(w,h);const img=x.createImageData(w,h);const gw=Math.ceil(w/scale)+2,gh=Math.ceil(h/scale)+2;
+  let layers=[];for(let o=0;o<oct;o++){const s=scale/Math.pow(2,o);const gw=Math.ceil(w/s)+2,gh=Math.ceil(h/s)+2;const g=new Float32Array(gw*gh).map(()=>R());layers.push([s,gw,g])}
+  for(let y=0;y<h;y++)for(let X=0;X<w;X++){let v=0,a=1,t=0;for(const [s,gw,g] of layers){const fx=X/s,fy=y/s,ix=fx|0,iy=fy|0,tx=fx-ix,ty=fy-iy,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty);
+      const v00=g[iy*gw+ix],v10=g[iy*gw+ix+1],v01=g[(iy+1)*gw+ix],v11=g[(iy+1)*gw+ix+1];v+=a*lerp(lerp(v00,v10,sx),lerp(v01,v11,sx),sy);t+=a;a*=.5}
+    const q=(v/t)*255;const i=(y*w+X)*4;img.data[i]=img.data[i+1]=img.data[i+2]=q;img.data[i+3]=255}
+  x.putImageData(img,0,0);return c}
+// ---------- landscape ----------
+function ridge(seed,base,peaks,step,jag){const r=(s=>()=>(s=(s*48271)%2147483647)/2147483647)(seed);let p=[];for(let x=-40;x<=W+40;x+=step){let h=0;for(const [cx,ph,wd] of peaks){const d=(x-cx)/wd;h=Math.max(h,ph*Math.max(0,1-Math.abs(d))**1.15)}h+=(r()-.5)*jag;p.push([x,base-Math.max(0,h)])}
+  for(let k=0;k<1;k++)p=p.map((q,i)=>i==0||i==p.length-1?q:[q[0],(p[i-1][1]+q[1]*2+p[i+1][1])/4]);return p}
+const FAR=ridge(3,1040,[[150,430,330],[420,560,300],[700,520,280],[980,470,320]],14,26), MID=ridge(9,1130,[[60,260,260],[330,200,240],[620,150,260],[900,240,260]],14,18), NEAR=ridge(21,1190,[[120,90,260],[500,60,300],[840,130,300]],12,10);
+function path(x,p,bot){x.beginPath();x.moveTo(-40,bot);p.forEach(([a,b])=>x.lineTo(a,b));x.lineTo(W+40,bot);x.closePath()}
+let TEX, MIST;
+function landscape(k){ // k: 0 night, 1 dawn  -> canvas with mountains + temple (transparent sky)
+  const [c,x]=mk(W,HZ+20);
+  const L=(a,b)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')})`;
+  // far range: bluish haze, snow lit from sun (center-right)
+  path(x,FAR,HZ+20);const gf=x.createLinearGradient(0,480,0,HZ);gf.addColorStop(0,L([58,70,120],[235,190,200]));gf.addColorStop(1,L([24,30,70],[150,90,120]));x.fillStyle=gf;x.fill();
+  // snow caps: clip far range, paint bright band near ridge top with texture
+  x.save();path(x,FAR,HZ+20);x.clip();
+  {const sg=x.createLinearGradient(0,470,0,760);sg.addColorStop(0,L([160,175,225],[255,244,232]));sg.addColorStop(.55,L([110,125,185],[240,200,200]).replace('rgb','rgba').replace(')',',.55)'));sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.fillRect(0,400,W,400);}
+  x.globalCompositeOperation='multiply';x.globalAlpha=.75;x.drawImage(TEX,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  // light side / shadow side (fake normal shading): darken left of each peak
+  const sh=x.createLinearGradient(0,0,W,0);sh.addColorStop(0,`rgba(20,10,40,${lerp(.35,.45,k)})`);sh.addColorStop(.52,'rgba(20,10,40,0)');sh.addColorStop(1,`rgba(255,200,150,${.18*k})`);x.fillStyle=sh;x.fillRect(0,0,W,HZ);
+  x.restore();
+  // atmospheric haze between layers
+  const hz=x.createLinearGradient(0,900,0,HZ);hz.addColorStop(0,'rgba(0,0,0,0)');hz.addColorStop(1,L([60,70,120],[255,190,150]).replace('rgb','rgba').replace(')',',.55)'));x.fillStyle=hz;x.fillRect(0,850,W,HZ-850+20);
+  // mid range
+  path(x,MID,HZ+20);const gm=x.createLinearGradient(0,780,0,HZ);gm.addColorStop(0,L([30,34,72],[120,70,100]));gm.addColorStop(1,L([14,16,40],[60,34,60]));x.fillStyle=gm;x.fill();
+  x.save();path(x,MID,HZ+20);x.clip();x.globalCompositeOperation='multiply';x.globalAlpha=.5;x.drawImage(TEX,-200,-300);x.restore();x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  // near hills + temple on rock
+  path(x,NEAR,HZ+20);x.fillStyle=L([8,9,24],[34,18,34]);x.fill();
+  // temple (right, on outcrop)
+  const tx=790,ty=NEAR.find(p=>p[0]>=tx)[1]+6;
+  x.save();x.translate(tx,ty);const s=1.05;x.scale(s,s);
+  x.fillStyle=L([10,10,26],[40,22,36]);
+  x.beginPath();x.moveTo(-150,10);x.lineTo(-150,-60);x.lineTo(-110,-60);x.lineTo(-110,-95);x.quadraticCurveTo(-100,-230,0,-330);x.quadraticCurveTo(100,-230,110,-95);x.lineTo(110,-60);x.lineTo(150,-60);x.lineTo(150,10);x.fill();
+  // mandapa dome
+  x.beginPath();x.moveTo(-150,-60);x.quadraticCurveTo(-200,-150,-230,-60);x.lineTo(-250,-60);x.lineTo(-250,10);x.lineTo(-150,10);x.fill();
+  // shikhara horizontal bands (texture)
+  x.strokeStyle=L([30,28,60],[110,60,60]);x.lineWidth=3;for(let i=1;i<9;i++){const yy=-95-i*24,hw=110*(1-i/10.5);x.beginPath();x.moveTo(-hw,yy);x.lineTo(hw,yy);x.stroke()}
+  // rim light on right edge (sun side)
+  x.strokeStyle=`rgba(255,200,120,${.9*k})`;x.lineWidth=5;x.beginPath();x.moveTo(0,-330);x.quadraticCurveTo(100,-230,110,-95);x.lineTo(110,-60);x.lineTo(150,-60);x.stroke();
+  // kalash + flag
+  x.fillStyle=L([40,34,60],[230,170,80]);x.beginPath();x.arc(0,-345,14,0,7);x.fill();x.fillRect(-3,-420,6,70);
+  x.fillStyle=L([120,60,30],[255,120,30]);x.beginPath();x.moveTo(3,-420);x.quadraticCurveTo(50,-410,78,-398);x.quadraticCurveTo(48,-392,3,-380);x.fill();
+  // warm doorway glow (subsurface-ish)
+  const dg=x.createRadialGradient(0,-20,2,0,-20,70);dg.addColorStop(0,'rgba(255,200,110,.95)');dg.addColorStop(1,'rgba(255,150,60,0)');x.fillStyle=dg;x.fillRect(-80,-100,160,120);
+  x.fillStyle='rgba(255,215,140,.95)';x.beginPath();x.moveTo(-18,8);x.lineTo(-18,-34);x.quadraticCurveTo(0,-58,18,-34);x.lineTo(18,8);x.fill();
+  x.restore();
+  // contact shadow / AO at the base of the temple
+  const ao=x.createRadialGradient(tx,ty+4,10,tx,ty+4,240);ao.addColorStop(0,'rgba(0,0,0,.55)');ao.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=ao;x.fillRect(tx-260,ty-40,520,80);
+  return c}
+let NIGHT, DAWN, UP, UPX, RF, RFX, FRAME, FRX;
+// particles
+const DUST=[...Array(140)].map(()=>({x:R()*W,y:R()*H,z:.3+R()*1.2,ph:R()*7}));
+const PET=[...Array(70)].map(()=>({x:R()*W,y:-R()*1400,v:70+R()*110,w:(R()-.5)*3,s:9+R()*10,h:R()<.6?[255,140,20]:[255,196,40],ph:R()*7}));
+const LAMPS=[...Array(16)].map((_,i)=>({x:60+R()*960,y:HZ+90+R()*560,sp:6+R()*10,ph:R()*7,s:.7+R()*.6,t0:15.2+R()*1.6}));
+function sky(x,t){
+  const k=ease((t-3.8)/4.5);
+  const L=(a,b)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')})`;
+  const g=x.createLinearGradient(0,0,0,HZ);
+  g.addColorStop(0,L([4,6,22],[40,30,88]));g.addColorStop(.35,L([10,14,46],[120,60,120]));g.addColorStop(.7,L([26,30,80],[245,130,110]));g.addColorStop(1,L([46,50,100],[255,196,140]));
+  x.fillStyle=g;x.fillRect(0,0,W,HZ);
+  // cloud texture lit by sun
+  x.globalAlpha=lerp(.10,.22,k);x.globalCompositeOperation=k>.4?'screen':'source-over';x.drawImage(MIST,(t*6)%W-W,0,W,HZ*.8);x.drawImage(MIST,(t*6)%W,0,W,HZ*.8);x.globalCompositeOperation='source-over';x.globalAlpha=1;
+  // stars
+  const sa=1-k;if(sa>.02)for(let i=0;i<220;i++){const sx=(i*397.3)%W,sy=(i*151.7)%(HZ*.75),tw=.4+.6*Math.abs(Math.sin(t*1.3+i));x.fillStyle=`rgba(255,246,228,${sa*tw*(.4+(i%5)/6)})`;x.fillRect(sx,sy,1.6+(i%3)*.7,1.6+(i%3)*.7)}
+  // sun rising behind the far peak
+  const sy=lerp(1000,560,eo((t-4.0)/6.5)), sA=cl((t-4.0)/1.2);
+  if(sA>0){const gl=x.createRadialGradient(560,sy,10,560,sy,1100);gl.addColorStop(0,`rgba(255,240,200,${sA})`);gl.addColorStop(.12,`rgba(255,200,120,${.75*sA})`);gl.addColorStop(.4,`rgba(255,150,90,${.25*sA})`);gl.addColorStop(1,'rgba(255,120,60,0)');x.fillStyle=gl;x.fillRect(0,0,W,HZ);
+    const dg=x.createRadialGradient(560,sy,0,560,sy,95);dg.addColorStop(0,`rgba(255,255,245,${sA})`);dg.addColorStop(.8,`rgba(255,236,180,${sA})`);dg.addColorStop(1,`rgba(255,210,130,0)`);x.fillStyle=dg;x.beginPath();x.arc(560,sy,95,0,7);x.fill()}
+  return {k,sy,sA}}
+function rays(x,sy,sA,t){ // volumetric god rays
+  if(sA<=0)return; x.save();x.filter='blur(14px)';x.globalCompositeOperation='lighter';x.translate(560,sy);
+  for(let i=0;i<22;i++){const a=-Math.PI*.98+i*(Math.PI*.96/21)+Math.sin(t*.25+i)*.02;const w=.025+((i*7)%5)*.01;const al=sA*(.025+.03*Math.abs(Math.sin(i*1.7+t*.4)));
+    const g=x.createLinearGradient(0,0,Math.cos(a)*1400,Math.sin(a)*1400);g.addColorStop(0,`rgba(255,220,160,${al})`);g.addColorStop(1,'rgba(255,200,140,0)');x.fillStyle=g;
+    x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a-w)*1500,Math.sin(a-w)*1500);x.lineTo(Math.cos(a+w)*1500,Math.sin(a+w)*1500);x.fill()}
+  x.restore()}
+function lamp(x,px,py,s,t,ph,refl){ // floating diya
+  const fl=1+.14*Math.sin(t*12+ph)+.06*Math.sin(t*19+ph);
+  x.save();x.translate(px,py);x.scale(s,s*(refl?-.7:1));
+  if(!refl){const gw=x.createRadialGradient(0,-30,2,0,-30,80);gw.addColorStop(0,'rgba(255,210,120,.4)');gw.addColorStop(1,'rgba(255,160,60,0)');x.fillStyle=gw;x.fillRect(-80,-110,160,160)}
+  x.fillStyle='#a8481a';x.beginPath();x.moveTo(-40,0);x.quadraticCurveTo(0,36,40,0);x.quadraticCurveTo(0,-8,-40,0);x.fill();
+  x.fillStyle='rgba(255,170,90,.6)';x.fillRect(-36,-2,72,3);
+  x.fillStyle='#ffc24a';x.beginPath();x.moveTo(0,-4);x.quadraticCurveTo(12,-20,0,-20-30*fl);x.quadraticCurveTo(-12,-20,0,-4);x.fill();
+  x.fillStyle='#fff7dc';x.beginPath();x.ellipse(0,-18,3.5,8*fl,0,0,7);x.fill();x.restore()}
+function draw(t){
+  const cam=1+0.085*ease(t/D);
+  // ---- upper scene into UP ----
+  const s=sky(UPX,t);
+  UPX.globalAlpha=1;UPX.drawImage(NIGHT,0,0);UPX.globalAlpha=s.k;UPX.drawImage(DAWN,0,0);UPX.globalAlpha=1;
+  rays(UPX,s.sy,s.sA,t);UPX.filter='none';
+  // drifting mist band over the valley
+  UPX.globalAlpha=lerp(.35,.5,s.k);UPX.drawImage(MIST,-(t*14)%W,HZ-260,W,300);UPX.drawImage(MIST,W-(t*14)%W,HZ-260,W,300);UPX.globalAlpha=1;
+  // ---- frame ----
+  const x=FRX;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  x.drawImage(UP,0,0);
+  // water: reflection with ripples (planar reflection), darker & blurred
+  RFX.clearRect(0,0,W,H-HZ);
+  for(let y=0;y<H-HZ;y+=3){const src=HZ-1-y*0.62;if(src<0)break;const off=Math.sin(y*.09-t*2.2)*(2+y*.02)+Math.sin(y*.031+t*1.1)*(1+y*.012);RFX.drawImage(UP,0,src,W,2,off,y,W,3)}
+  x.save();x.filter='blur(2.2px) brightness(.62) saturate(1.1)';x.drawImage(RF,0,HZ);x.restore();
+  // water base tint + roughness: specular streaks under the sun
+  const wg=x.createLinearGradient(0,HZ,0,H);wg.addColorStop(0,'rgba(20,10,40,.15)');wg.addColorStop(1,'rgba(6,4,16,.75)');x.fillStyle=wg;x.fillRect(0,HZ,W,H-HZ);
+  if(s.sA>0){x.save();x.globalCompositeOperation='lighter';x.filter='blur(1.5px)';for(let i=0;i<40;i++){const yy=HZ+6+i*i*.32+i*4,w=lerp(30,300,i/40)*(.5+.5*Math.abs(Math.sin(i*2.1+t*1.6)));const xo=Math.sin(i*1.3+t*.9)*lerp(4,40,i/60);x.fillStyle=`rgba(255,${Math.round(lerp(236,170,i/60))},${Math.round(lerp(190,110,i/60))},${s.sA*(.45-i/110)})`;x.fillRect(560-w/2+xo,yy,w,1.2+i*.04)}x.restore()}
+  // shoreline soft shadow (AO)
+  const sg=x.createLinearGradient(0,HZ-6,0,HZ+40);sg.addColorStop(0,'rgba(0,0,0,.45)');sg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=sg;x.fillRect(0,HZ-6,W,46);
+  // floating diyas (finale)
+  for(const L of LAMPS){const a=cl((t-L.t0)/.8);if(a<=0)continue;const px=L.x+Math.sin(t*.3+L.ph)*20+(t-L.t0)*L.sp,py=L.y+Math.sin(t*1.2+L.ph)*3;const sc=L.s*lerp(.55,1.25,(py-HZ)/(H-HZ));x.globalAlpha=a;
+    x.save();x.filter='blur(3px)';x.globalAlpha=a*.55;lamp(x,px,py+6*sc,sc,t,L.ph,true);x.restore();x.globalAlpha=a;lamp(x,px,py,sc,t,L.ph,false);
+    const rg=x.createRadialGradient(px,py+30*sc,2,px,py+30*sc,140*sc);rg.addColorStop(0,'rgba(255,190,90,.22)');rg.addColorStop(1,'rgba(255,160,60,0)');x.fillStyle=rg;x.fillRect(px-150*sc,py-20*sc,300*sc,220*sc);x.globalAlpha=1}
+  // dust / embers in the light
+  x.save();x.globalCompositeOperation='lighter';for(const p of DUST){const yy=(p.y-t*12*p.z+H*3)%H,xx=p.x+Math.sin(t*.4*p.z+p.ph)*30;const near=Math.hypot(xx-560,yy-s.sy);const lit=.15+s.sA*cl(1-near/900)*.9;x.fillStyle=`rgba(255,225,170,${lit*(.35+.35*Math.sin(t*2+p.ph))})`;x.beginPath();x.arc(xx,yy,p.z*1.8,0,7);x.fill()}x.restore();
+  // petals (subsurface glow: lighter core)
+  if(t>14.6){for(const p of PET){const tt=t-14.6,yy=p.y+tt*p.v;if(yy<-30||yy>H+30)continue;const xx=p.x+Math.sin(tt*1.3+p.ph)*50;x.save();x.translate(xx,yy);x.rotate(tt*p.w+p.ph);x.scale(1,.55+.35*Math.sin(tt*3+p.ph));
+    const pg=x.createRadialGradient(0,0,1,0,0,p.s);pg.addColorStop(0,`rgba(255,${p.h[1]+50},${p.h[2]+120},.95)`);pg.addColorStop(1,`rgba(${p.h[0]},${p.h[1]},${p.h[2]},.85)`);x.fillStyle=pg;x.beginPath();x.ellipse(0,0,p.s,p.s*.6,0,0,7);x.fill();x.restore()}}
+  // 2026 -> 2027 ember burst
+  if(t>1.8&&t<5.4){const k=eo((t-1.8)/2.4),a=cl(1-(t-4.2)/1.2);x.save();x.globalCompositeOperation='lighter';for(let i=0;i<PTS.length;i++){const [px,py]=PTS[i];const an=(i*2.399)%6.283,sp=60+((i*53)%180);const xx=px+Math.cos(an)*sp*k*2.2,yy=py+Math.sin(an)*sp*k*1.6-k*160;x.fillStyle=`rgba(255,${Math.round(210-k*60)},${Math.round(150-k*100)},${a*(.8-k*.5)})`;x.fillRect(xx,yy,2.6,2.6)}x.restore()}
+  // ---- camera push + output ----
+  const g=CTX;g.save();g.translate(W/2,HZ*.82);g.scale(cam,cam);g.translate(-W/2,-HZ*.82);g.drawImage(FRAME,0,0);g.restore();
+  // letterbox-ish top/bottom darken + vignette (grade is finished in ffmpeg)
+  const vg=g.createRadialGradient(W/2,H*.45,H*.28,W/2,H*.5,H*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+let CTX, PTS=[];
+function txt(id,t,a,b,d=.7,dy=24){const e=$(id),v=env(t,a,b,d);e.style.opacity=v;const bl=(1-eo((t-a)/d))*10+ (t>b-d?ease((t-b+d)/d)*8:0);e.style.filter=(e.classList.contains('glow')?'drop-shadow(0 0 18px rgba(255,190,90,.55)) drop-shadow(0 4px 14px rgba(0,0,0,.6)) ':'')+`blur(${bl.toFixed(2)}px)`;e.style.transform=`translateY(${(1-eo((t-a)/d))*dy}px) scale(${lerp(1.04,1,eo((t-a)/d))})`}
+const BL=[['श्री गणेश','शुभ आरंभ'],['महादेव','अनंत कृपा'],['श्री कृष्ण','प्रेम और आनंद'],['हनुमान जी','साहस और शक्ति'],['माँ लक्ष्मी','सुख-समृद्धि']];
+window.setT=function(t){
+  draw(t);
+  // 2026 dissolves
+  const e=$('y26');const v=env(t,.3,2.6,.8);e.style.opacity=v;e.style.filter=`blur(${(t>1.8?(t-1.8)*6:0).toFixed(2)}px)`;e.style.letterSpacing=`${18+Math.max(0,t-1.8)*20}px`;
+  txt('k1',t,6.2,9.2);const l1=$('ln1');l1.style.opacity=env(t,6.6,9.2)*0.9;l1.style.transform=`scaleX(${eo((t-6.6)/1)})`;
+  // blessings, one at a time, 9.2 -> 15.2 (1.2 s each)
+  const i=Math.floor((t-9.2)/1.2);
+  if(t>=9.2&&t<15.2){$('b0n').textContent=BL[i][0];$('b0s').textContent=BL[i][1];const a=9.2+i*1.2;txt('b0n',t,a,a+1.2,.35,16);txt('b0s',t,a+.12,a+1.2,.35,10)} else {$('b0n').style.opacity=0;$('b0s').style.opacity=0}
+  txt('f1',t,15.6,D+2,.9,30);txt('f2',t,16.4,D+2,.9,20);const l2=$('ln2');l2.style.opacity=env(t,17.2,D+2)*0.9;l2.style.transform=`scaleX(${eo((t-17.2)/1)})`;
+  txt('f3',t,17.6,D+2);txt('f4',t,18.6,D+2,.8,10);
+  $('stage').style.filter=`brightness(${1-ease((t-(D-.7))/.7)})`;
+};
+window.ready=document.fonts.ready.then(async()=>{
+  await document.fonts.load('150px Tiro');await document.fonts.load('170px Cinzel');
+  TEX=noiseCanvas(W,HZ+20,220,5); MIST=noiseCanvas(W,600,180,4);
+  // mist: make white with alpha from noise
+  {const x=MIST.getContext('2d');const d=x.getImageData(0,0,W,600);for(let i=0;i<d.data.length;i+=4){const v=d.data[i];d.data[i]=d.data[i+1]=d.data[i+2]=255;d.data[i+3]=Math.max(0,(v-110)*1.6)}x.putImageData(d,0,0);x.globalCompositeOperation='destination-in';const fg=x.createLinearGradient(0,0,0,600);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(.35,'rgba(0,0,0,1)');fg.addColorStop(.65,'rgba(0,0,0,1)');fg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=fg;x.fillRect(0,0,W,600);const fx=x.createLinearGradient(0,0,W,0);x.globalCompositeOperation='source-over'}
+  NIGHT=landscape(0); DAWN=landscape(1);
+  [UP,UPX]=mk(W,HZ); [RF,RFX]=mk(W,H-HZ); [FRAME,FRX]=mk(W,H); CTX=$('c').getContext('2d');
+  // ember points from "2026" glyphs
+  {const [c,x]=mk(W,400);x.fillStyle='#fff';x.font='700 210px Cinzel';x.textAlign='center';x.textBaseline='middle';x.fillText('2026',540,200);const d=x.getImageData(0,0,W,400).data;for(let y=0;y<400;y+=6)for(let X=0;X<W;X+=6)if(d[(y*W+X)*4+3]>128)PTS.push([X,y+480])}
+  setT(0);return true});
+</script></body></html>
